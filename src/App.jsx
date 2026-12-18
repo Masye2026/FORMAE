@@ -316,6 +316,37 @@ function App() {
         rotate: 360, ease: "none",
         scrollTrigger: { trigger: ".manifesto", start: "top bottom", end: "bottom top", scrub: 1.2 }
       });
+      const passageMotion = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".spiral-passage",
+          start: "top top",
+          end: "+=180%",
+          scrub: 1,
+          pin: ".spiral-viewport",
+          anticipatePin: 1
+        }
+      });
+      passageMotion.fromTo(".spiral-tunnel", {
+        scale: .28, rotation: -28, z: -900, opacity: .55
+      }, {
+        scale: 2.5, rotation: 42, z: 260, opacity: 1, ease: "none"
+      }, 0);
+      passageMotion.fromTo(".spiral-ring", {
+        rotateZ: (index) => index * 19 - 50,
+        scale: .55
+      }, {
+        rotateZ: (index) => index * 19 + 95,
+        scale: 1.18,
+        stagger: .006,
+        ease: "none"
+      }, 0);
+      passageMotion.fromTo(".spiral-copy", {
+        y: 90, opacity: 0, scale: .88
+      }, {
+        y: -35, opacity: 1, scale: 1, ease: "none"
+      }, .18);
+      passageMotion.to(".spiral-core", { scale: .12, opacity: .15, ease: "none" }, .25);
+
       gsap.utils.toArray(".project-art").forEach((element, index) => {
         gsap.fromTo(element, { scale: .9, rotate: index ? 5 : -4 }, {
           scale: 1, rotate: 0, ease: "none",
@@ -542,6 +573,26 @@ function App() {
       <div className="manifesto-orbit"><span>F</span></div>
       <div className="manifesto-head reveal"><p className="section-label">01 / THE STUDIO</p><h2>Not just<br /><em>something</em><br />to look at.</h2></div>
       <div className="manifesto-copy reveal"><p>Good work lives where clear thinking meets curiosity. We bring ideas into focus through thoughtful design, distinctive identities and digital experiences that feel considered from the first detail to the last.</p><span>THOUGHTFUL BY DESIGN · CURIOUS BY NATURE</span></div>
+    </section>
+
+
+    <section className="spiral-passage" id="passage" aria-label="A passage into the unexpected">
+      <div className="spiral-head">
+        <p className="section-label">A DIFFERENT WAY THROUGH</p>
+        <span>SCROLL TO ENTER ↓</span>
+      </div>
+      <div className="spiral-viewport">
+        <div className="spiral-tunnel" aria-hidden="true">
+          {Array.from({ length: 18 }, (_, index) => <i className="spiral-ring" key={index} style={{ "--depth": `${index * -38}px`, "--twist": `${index * 19}deg`, "--ring-index": index }} />)}
+          <div className="spiral-core"><span>F</span></div>
+        </div>
+        <div className="spiral-copy">
+          <span>02 / THE IN-BETWEEN</span>
+          <h2>Go beyond<br /><em>the obvious.</em></h2>
+          <p>Follow the thought. Find the unexpected.</p>
+        </div>
+      </div>
+      <div className="spiral-foot"><span>IDEAS ARE NEVER ONE-DIMENSIONAL</span><span>KEEP GOING ↘</span></div>
     </section>
 
     <section className="kinetic-statement" aria-label="Our approach">
