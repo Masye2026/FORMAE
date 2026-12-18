@@ -253,31 +253,16 @@ function LiquidPassage() {
   }, []);
 
   return <section className="liquid-section" id="experience" ref={section} aria-label="A fluid transition into the FORMAE studio">
-    <div className="liquid-topline"><span>01 / A CREATIVE STUDIO</span><span>SCROLL THROUGH</span></div>
     <div className="liquid-stage">
-      <svg className="liquid-filter" aria-hidden="true">
-        <filter id="forma-water-distort">
-          <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="8" result="noise">
-            <animate attributeName="baseFrequency" dur="12s" values=".012 .02;.018 .012;.012 .02" repeatCount="indefinite" />
-          </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
       <div className="liquid-surface" ref={surface} aria-hidden="true">
         <div className="liquid-colour liquid-pink" />
         <div className="liquid-colour liquid-blue" />
         <div className="liquid-colour liquid-lilac" />
-        <div className="liquid-gloss" />
       </div>
-      <div className="liquid-edge" ref={edge} aria-hidden="true" />
       <div className="liquid-copy" ref={copy}>
-        <p>IDEAS IN THEIR ELEMENT</p>
         <h2>Let it<br /><em>flow.</em></h2>
-        <span>GOOD THINKING DOESN'T MOVE IN STRAIGHT LINES.</span>
       </div>
-      <div className="liquid-index">FORMÆ — 001 <span>CREATIVE DIRECTION</span></div>
     </div>
-    <div className="liquid-bottom"><span>BRAND / DIGITAL / CAMPAIGNS</span><span>KEEP GOING ↓</span></div>
   </section>;
 }
 
