@@ -297,3 +297,39 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress span { transform: scaleX(1); }
 }
+
+
+/* A pinned, scroll-driven typographic scene */
+.kinetic-statement {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+}
+.kinetic-orb {
+  position: absolute;
+  z-index: 0;
+  width: clamp(130px, 19vw, 270px);
+  aspect-ratio: 1;
+  right: 8%;
+  top: 13%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #1116;
+  border-radius: 50%;
+  color: #fff;
+  font-size: clamp(70px, 11vw, 150px);
+  line-height: 1;
+  box-shadow: 0 0 0 22px #fff2, 0 0 0 44px #1111, inset 0 0 35px #fff5;
+  pointer-events: none;
+  will-change: transform;
+}
+.kinetic-line, .kinetic-foot { z-index: 1; }
+@media(max-width:760px) {
+  .kinetic-statement { min-height: 76svh; }
+  .kinetic-orb { width: 25vw; right: 5%; top: 8%; opacity: .55; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .kinetic-orb { transform: none !important; }
+}
