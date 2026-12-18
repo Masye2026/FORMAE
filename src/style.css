@@ -595,3 +595,96 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
 .work .project-art { border: 1px solid #ffffff24; }
 .work .project-caption>div>span { color: #ff9cdb; }
 .work .project-caption h3 { color: #fffefa; }
+
+
+/* IMMERSIVE FORMAE WORLD — begins after the preserved opening two screens. */
+.universe-section {
+  position: relative;
+  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fffefa;
+  background:
+    radial-gradient(ellipse at 50% 48%, #28203b 0%, #100e18 46%, #080808 100%);
+}
+.universe-section:before,
+.universe-section:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+.universe-section:before {
+  width: 48vw; height: 48vw; left: -18vw; top: 18%;
+  background: radial-gradient(circle, #ff72c62b, transparent 68%);
+}
+.universe-section:after {
+  width: 54vw; height: 54vw; right: -22vw; bottom: -26%;
+  background: radial-gradient(circle, #4cccf32b, transparent 68%);
+}
+.universe-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.universe-canvas.is-dragging { cursor: grabbing; }
+.universe-canvas canvas { display: block; width: 100%; height: 100%; }
+.universe-topline,.universe-bottom {
+  position: absolute; z-index: 4; left: 6vw; right: 6vw;
+  display: flex; align-items: center; justify-content: space-between;
+  color: #fffefa8c; font: 9px var(--utility-face); letter-spacing: .16em;
+}
+.universe-topline { top: 34px; }
+.universe-bottom { bottom: 30px; }
+.universe-topline span:first-child { color: #ff72c6; }
+.universe-copy {
+  position: absolute; z-index: 3; left: 9vw; top: 50%;
+  transform: translateY(-50%); pointer-events: none;
+  text-shadow: 0 5px 34px #08080888;
+}
+.universe-copy>p {
+  margin: 0 0 22px; color: #4cccf3;
+  font: 9px var(--utility-face); letter-spacing: .2em;
+}
+.universe-copy h2 {
+  margin: 0; font: 400 clamp(64px, 10vw, 148px)/.82 var(--display-face);
+  letter-spacing: -.105em;
+}
+.universe-copy h2 em {
+  color: #ff72c6; font: italic 400 1.08em var(--editorial-face);
+  letter-spacing: -.065em;
+}
+.universe-copy>span {
+  display: block; margin-top: 28px; color: #fffefa99;
+  font: 8px var(--utility-face); letter-spacing: .16em;
+}
+.universe-end {
+  position: absolute; z-index: 3; right: 8vw; bottom: 15%;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  opacity: 0; color: #fffefa; text-align: right;
+  font: 9px var(--utility-face); letter-spacing: .18em;
+}
+.universe-end b {
+  color: #ff72c6; font: 400 clamp(70px, 12vw, 170px)/.8 var(--editorial-face);
+  text-shadow: 0 0 48px #a78bfa99;
+}
+.universe-fallback { background: radial-gradient(circle at 70% 45%,#a78bfa66,transparent 34%),linear-gradient(135deg,#080808,#21172e); }
+@media(max-width:700px) {
+  .universe-topline,.universe-bottom { left: 6vw; right: 6vw; font-size: 7px; }
+  .universe-topline { top: 22px; }
+  .universe-bottom { bottom: 20px; }
+  .universe-copy { left: 7vw; top: 48%; }
+  .universe-copy h2 { font-size: 17vw; }
+  .universe-copy>span { max-width: 230px; line-height: 1.7; }
+  .universe-end { right: 7vw; bottom: 18%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .universe-canvas { display: none; }
+  .universe-section { background: radial-gradient(circle at 70% 40%,#4cccf355,transparent 40%),linear-gradient(135deg,#080808,#21172e); }
+  .universe-end { opacity: 1; }
+}
