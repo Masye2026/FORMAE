@@ -302,6 +302,67 @@ function UniverseStage() {
     softCube.rotation.set(.4, .3, .2);
     const pearlSphere = add(new THREE.SphereGeometry(1.2, 64, 48), pearl, [-.3, 2.9, -31], .8, -.002);
 
+    // Original FORMAE astronaut sculpture — a polished, interactive-world focal point.
+    const astronaut = new THREE.Group();
+    astronaut.position.set(3.05, -.12, -1.6);
+    astronaut.rotation.set(-.08, -.22, -.12);
+    astronaut.scale.setScalar(1.12);
+    world.add(astronaut);
+
+    const suit = new THREE.MeshPhysicalMaterial({ color: 0xfffefa, metalness: .24, roughness: .24, clearcoat: 1, clearcoatRoughness: .1 });
+    const suitShade = new THREE.MeshPhysicalMaterial({ color: 0xd8d8e7, metalness: .42, roughness: .22, clearcoat: 1 });
+    const visorMat = new THREE.MeshPhysicalMaterial({ color: 0x111a31, metalness: .78, roughness: .09, clearcoat: 1, clearcoatRoughness: .04 });
+    const pinkDetail = new THREE.MeshStandardMaterial({ color: 0xff72c6, metalness: .52, roughness: .24, emissive: 0x5a173e, emissiveIntensity: .5 });
+    const blueDetail = new THREE.MeshStandardMaterial({ color: 0x4cccf3, metalness: .56, roughness: .2, emissive: 0x123e56, emissiveIntensity: .45 });
+    const goldDetail = new THREE.MeshStandardMaterial({ color: 0xffe46b, metalness: .65, roughness: .2 });
+    const part = (geometry, mat, position, scale = [1,1,1], rotation = [0,0,0]) => {
+      const mesh = new THREE.Mesh(geometry, mat);
+      mesh.position.set(...position);
+      mesh.scale.set(...scale);
+      mesh.rotation.set(...rotation);
+      astronaut.add(mesh);
+      return mesh;
+    };
+
+    // Backpack and life-support pack.
+    part(new THREE.BoxGeometry(.72,.92,.34,4,4,4), suitShade, [0,-.12,-.42], [1,1,1], [.04,0,0]);
+    part(new THREE.BoxGeometry(.48,.64,.12), visorMat, [0,-.1,-.64]);
+    part(new THREE.BoxGeometry(.16,.72,.12), pinkDetail, [-.31,-.1,-.48]);
+    part(new THREE.BoxGeometry(.16,.72,.12), blueDetail, [.31,-.1,-.48]);
+    // Body, collar and helmet.
+    part(new THREE.CapsuleGeometry(.39,.66,8,20), suit, [0,-.16,0], [1,1,.82]);
+    part(new THREE.TorusGeometry(.39,.085,18,64), suitShade, [0,.36,.02], [1,1,.78]);
+    part(new THREE.SphereGeometry(.57,48,40), suit, [0,.99,.02], [1,1,.92]);
+    part(new THREE.SphereGeometry(.465,48,36), visorMat, [0,.99,.405], [.92,.78,.28]);
+    part(new THREE.SphereGeometry(.34,32,24), new THREE.MeshBasicMaterial({color:0x4cccf3,transparent:true,opacity:.14}), [-.1,1.16,.49], [.66,.12,.035]);
+    part(new THREE.TorusGeometry(.51,.035,14,64), pinkDetail, [0,.99,.02], [1,1,.92]);
+    // Chest instrument panel and tiny status lights.
+    part(new THREE.BoxGeometry(.43,.3,.075,3,3,2), suitShade, [0,-.05,.345], [1,1,1], [-.08,0,0]);
+    part(new THREE.BoxGeometry(.27,.12,.035), visorMat, [0,-.035,.39]);
+    part(new THREE.SphereGeometry(.045,16,12), pinkDetail, [-.12,-.035,.42]);
+    part(new THREE.SphereGeometry(.045,16,12), blueDetail, [0,-.035,.42]);
+    part(new THREE.SphereGeometry(.045,16,12), goldDetail, [.12,-.035,.42]);
+    // Rounded articulated arms and legs.
+    part(new THREE.CapsuleGeometry(.145,.62,6,16), suit, [-.53,-.18,.01], [1,1,1], [0,0,-.48]);
+    part(new THREE.CapsuleGeometry(.145,.62,6,16), suit, [.53,-.18,.01], [1,1,1], [0,0,.48]);
+    part(new THREE.SphereGeometry(.18,24,18), suitShade, [-.78,-.48,.02]);
+    part(new THREE.SphereGeometry(.18,24,18), suitShade, [.78,-.48,.02]);
+    part(new THREE.CapsuleGeometry(.17,.58,6,16), suit, [-.22,-.91,.02], [1,1,1], [0,0,-.08]);
+    part(new THREE.CapsuleGeometry(.17,.58,6,16), suit, [.22,-.91,.02], [1,1,1], [0,0,.08]);
+    part(new THREE.BoxGeometry(.42,.2,.48), suitShade, [-.22,-1.34,.12], [1,1,1], [0,0,-.05]);
+    part(new THREE.BoxGeometry(.42,.2,.48), suitShade, [.22,-1.34,.12], [1,1,1], [0,0,.05]);
+    part(new THREE.TorusGeometry(.18,.035,12,32), blueDetail, [-.22,-1.28,.34], [1,1,.55]);
+    part(new THREE.TorusGeometry(.18,.035,12,32), pinkDetail, [.22,-1.28,.34], [1,1,.55]);
+
+    const astronautHalo = new THREE.Mesh(new THREE.TorusGeometry(1.42,.018,12,120), new THREE.MeshBasicMaterial({color:0xa78bfa,transparent:true,opacity:.72}));
+    astronautHalo.position.set(0,.05,-.72);
+    astronautHalo.rotation.set(.95,.22,.15);
+    astronaut.add(astronautHalo);
+    const astronautOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.72,.012,10,120), new THREE.MeshBasicMaterial({color:0x4cccf3,transparent:true,opacity:.55}));
+    astronautOrbit.position.set(0,.05,-.8);
+    astronautOrbit.rotation.set(1.18,-.35,-.2);
+    astronaut.add(astronautOrbit);
+
     for (let i = 0; i < 34; i++) {
       const angle = i * 2.399;
       const z = -3 - i * 1.72;
@@ -406,6 +467,11 @@ function UniverseStage() {
       });
       rails.rotation.z = Math.sin(t * .18) * .035;
       stars.rotation.z = t * .002;
+      astronaut.position.y = -.12 + Math.sin(t * .72) * .16;
+      astronaut.rotation.y = -.22 + Math.sin(t * .28) * .13;
+      astronaut.rotation.z = -.12 + Math.sin(t * .5) * .055;
+      astronautHalo.rotation.z = t * .12;
+      astronautOrbit.rotation.z = -t * .09;
       camera.position.x += (pointer.x * .55 - camera.position.x) * .018;
       camera.position.y += (pointer.y * .34 - camera.position.y) * .018;
       camera.lookAt(0, 0, camera.position.z - 12);
@@ -822,10 +888,11 @@ function App() {
       <div className="universe-topline"><span>01 / ENTER THE FORMAE UNIVERSE</span><span>MOVE · DRAG · SCROLL</span></div>
       <UniverseStage />
       <div className="universe-copy">
-        <p>NOT A TEMPLATE. NOT A STRAIGHT LINE.</p>
-        <h2>Ideas have<br /><em>dimensions.</em></h2>
-        <span>DRAG THE FORMS. SCROLL TO MOVE THROUGH THE WORLD.</span>
+        <p>MISSION 001 / CREATIVE EXPLORATION</p>
+        <h2>Out of the<br /><em>ordinary.</em></h2>
+        <span>SCROLL TO FLY THROUGH THE FORMAE UNIVERSE.</span>
       </div>
+      <div className="astronaut-caption" aria-hidden="true"><span>FORMAE SPACE PROGRAM</span><b>01</b><i>IDEAS WITHOUT GRAVITY</i></div>
       <div className="universe-end"><span>THINK BEYOND THE FRAME</span><b>✳</b><span>THEN MAKE IT REAL.</span></div>
       <div className="universe-bottom"><span>FORMAE™ / CREATIVE STUDIO</span><span>KEEP EXPLORING ↓</span></div>
     </section>
