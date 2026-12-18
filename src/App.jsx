@@ -395,6 +395,25 @@ function App() {
         });
       }
 
+      // Pin the oversized statement briefly so it becomes a scroll-led scene.
+      if (window.innerWidth > 760 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const statement = gsap.timeline({
+          scrollTrigger: {
+            trigger: ".kinetic-statement",
+            start: "top top",
+            end: "+=105%",
+            scrub: 1,
+            pin: true,
+            anticipatePin: 1
+          }
+        });
+        statement
+          .fromTo(".kinetic-line:first-of-type", { xPercent: -12, scale: .82, opacity: .55 }, { xPercent: 0, scale: 1, opacity: 1, ease: "none" }, 0)
+          .fromTo(".kinetic-line.outline-line", { xPercent: 14, scale: .86, opacity: .45 }, { xPercent: 0, scale: 1, opacity: 1, ease: "none" }, 0)
+          .fromTo(".kinetic-orb", { rotation: -100, scale: .4, opacity: .25 }, { rotation: 250, scale: 1.25, opacity: 1, ease: "none" }, 0)
+          .fromTo(".kinetic-foot", { y: 45, opacity: 0 }, { y: 0, opacity: 1, ease: "none" }, .25);
+      }
+
       // Deeper editorial scroll choreography
       gsap.utils.toArray(".project-art").forEach((element, index) => {
         gsap.fromTo(element,
@@ -419,6 +438,11 @@ function App() {
           scrollTrigger: { trigger: item, start: "top 95%", end: "top 65%", scrub: .6 }
         });
       });
+      gsap.utils.toArray(".manifesto, .about, .work, .services, .founder").forEach((section) => {
+        const art = section.querySelector(".manifesto-orbit, .about-values, .project-art, .founder-portrait");
+        if (art) gsap.fromTo(art, { y: 70 }, { y: -45, ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1.2 } });
+      });
+
       gsap.to(".contact", {
         borderTopLeftRadius: "42px", borderTopRightRadius: "42px",
         scrollTrigger: { trigger: ".contact", start: "top bottom", end: "top top", scrub: 1 }
@@ -436,7 +460,7 @@ function App() {
     <div className="scroll-progress" aria-hidden="true"><span /></div>
     <CustomCursor />
     <nav className="nav">
-      <a className="wordmark" href="#top" onClick={closeMenu}>FORMAE<span>®</span></a>
+      <a className="wordmark" href="#top" onClick={closeMenu}>FORMAE<span>™</span></a>
       <button className={`menu-toggle ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>
         <span>{menuOpen ? "CLOSE" : "MENU"}</span><i>{menuOpen ? "×" : "＋"}</i>
       </button>
@@ -454,7 +478,7 @@ function App() {
         <SculptureStage />
         <div className="hero-copy">
           <p className="eyebrow">A LITTLE UNEXPECTED. A LOT OF INTENTION.</p>
-          <div className="title-window"><h1>FORMAE<span>®</span></h1></div>
+          <div className="title-window"><h1>FORMAE<span>™</span></h1></div>
           <p className="hero-subtitle">Ideas, made visible.<br /><span>We shape identities, digital experiences and creative worlds with a point of view.</span></p>
         </div>
         <div className="hero-bottom">
@@ -476,6 +500,7 @@ function App() {
     </section>
 
     <section className="kinetic-statement" aria-label="Our approach">
+      <div className="kinetic-orb" aria-hidden="true">✳</div>
       <p className="section-label">A POINT OF VIEW, IN MOTION</p>
       <div className="kinetic-line"><span>MAKE</span><i>✳</i><span>ROOM</span></div>
       <div className="kinetic-line outline-line"><span>FOR</span><i>✳</i><span>THE</span><span>UNEXPECTED.</span></div>
@@ -542,7 +567,7 @@ function App() {
       <p className="section-label">06 / YOUR TURN</p><h2>Have an idea?<br /><em>Let's give it form.</em></h2>
       <p className="contact-copy">Tell us what you're imagining. We'll take it from there.</p>
       <a className="contact-link" href="mailto:manaal.o@icloud.com?subject=FORMAE%20Project%20Enquiry">START A CONVERSATION <span>↗</span></a>
-      <footer><a className="wordmark" href="#top">FORMAE<span>®</span></a><span>IDEAS, MADE VISIBLE.</span><a href="#top">BACK TO TOP ↑</a><small>© FORMAE 2026 · MANAAL SYED</small></footer>
+      <footer><a className="wordmark" href="#top">FORMAE<span>™</span></a><span>IDEAS, MADE VISIBLE.</span><a href="#top">BACK TO TOP ↑</a><small>© FORMAE 2026 · MANAAL SYED</small></footer>
     </section>
   </main>;
 }
