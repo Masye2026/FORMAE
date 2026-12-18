@@ -333,3 +333,33 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
 @media(prefers-reduced-motion:reduce) {
   .kinetic-orb { transform: none !important; }
 }
+
+
+/* More motion: layered depth, tactile hover, and a little kinetic energy */
+.work-card { perspective: 1400px; }
+.project-art { transform-style: preserve-3d; }
+.project-art > * { will-change: transform; }
+.work-card:hover .project-art:after {
+  opacity: .95;
+  background: linear-gradient(115deg, #fff5, transparent 28%, #fff2 52%, transparent 72%, #fff4);
+}
+.sovn-moon, .morph-body, .index-number, .sable-art:before, .form-art:before {
+  transform-style: preserve-3d;
+}
+.service-row { transform-origin: 50% 100%; }
+.service-row b { display: inline-block; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.service-row:hover b { transform: translate(5px,-5px) rotate(45deg); }
+.about-values i { display: inline-block; }
+.contact-link { position: relative; overflow: hidden; isolation: isolate; }
+.contact-link:before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--electric-pink); transform: translateX(-102%);
+  transition: transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.contact-link:hover:before { transform: translateX(0); }
+.contact-link:hover { color: #080808; }
+.contact-link span { display: inline-block; transition: transform .35s ease; }
+.contact-link:hover span { transform: translate(5px,-5px); }
+@media (prefers-reduced-motion: reduce) {
+  .project-art > *, .service-row b, .contact-link span { will-change: auto; transition: none !important; }
+}
