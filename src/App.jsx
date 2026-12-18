@@ -281,7 +281,7 @@ function App() {
         <span>{menuOpen ? "CLOSE" : "MENU"}</span><i>{menuOpen ? "×" : "＋"}</i>
       </button>
       <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-        {[["01", "Work", "#work"], ["02", "Studio", "#studio"], ["03", "Services", "#services"], ["04", "Founder", "#founder"]].map(([n, label, href]) =>
+        {[["01", "Work", "#work"], ["02", "Studio", "#studio"], ["03", "About", "#about"], ["04", "Services", "#services"], ["05", "Founder", "#founder"]].map(([n, label, href]) =>
           <a href={href} key={n} onClick={closeMenu}><small>{n}</small>{label}<span>↗</span></a>
         )}
       </div>
@@ -322,8 +322,23 @@ function App() {
       <p className="kinetic-foot">WE LIKE IDEAS WITH A LITTLE CHARACTER.</p>
     </section>
 
+
+    <section className="about section-pad" id="about">
+      <div className="about-heading reveal">
+        <p className="section-label">02 / A LITTLE MORE ABOUT US</p>
+        <h2>Creative thinking.<br /><em>Made tangible.</em></h2>
+        <p className="about-lede">FORMAE is an independent creative studio turning thoughtful ideas into identities, stories and digital experiences people can connect with.</p>
+      </div>
+      <div className="about-body">
+        <div className="about-note reveal"><span className="about-index">01 — WHAT WE ARE</span><h3>A studio for ideas with a point of view.</h3><p>We bring strategy, design and storytelling together to help businesses express what makes them different. Every project starts with listening, asking better questions and finding the idea at its centre.</p></div>
+        <div className="about-note reveal"><span className="about-index">02 — WHO WE WORK WITH</span><h3>People building something meaningful.</h3><p>From new ventures finding their voice to growing businesses ready for a clearer presence, we work with small businesses, founders and teams who care about how their ideas meet the world.</p></div>
+        <div className="about-note reveal"><span className="about-index">03 — HOW WE THINK</span><h3>Clear purpose. Distinctive expression.</h3><p>We look beyond what is expected. We get to the heart of the brief, shape a considered direction, then build a visual language that feels recognisable, useful and full of character.</p></div>
+      </div>
+      <div className="about-values"><span>CURIOUS BY NATURE</span><i>✳</i><span>THOUGHTFUL BY DESIGN</span><i>✳</i><span>OPEN TO THE UNEXPECTED</span></div>
+    </section>
+
     <section className="work section-pad" id="work">
-      <div className="section-heading reveal"><div><p className="section-label">02 / SELECTED WORK</p><h2>Ideas taking<br /><em>their own shape.</em></h2></div><p>A selection of concepts, experiments and visual directions from the FORMAE studio.</p></div>
+      <div className="section-heading reveal"><div><p className="section-label">03 / SELECTED WORK</p><h2>Ideas taking<br /><em>their own shape.</em></h2></div><p>A selection of concepts, experiments and visual directions from the FORMAE studio.</p></div>
       <article className="work-card reveal">
         <div className="project-art sable-art"><div className="sable-orbit"></div><span className="sable-word">SABLE<sup>®</sup></span><i>THE ART OF SLOW LIVING</i><small>01 / IDENTITY STUDY</small></div>
         <div className="project-caption"><div><span>CONCEPT PROJECT · HOSPITALITY</span><h3>A softer kind<br />of everyday.</h3></div><p>An identity exploration built around quiet confidence, tactile details and a slower rhythm.</p></div>
@@ -336,7 +351,7 @@ function App() {
     </section>
 
     <section className="services section-pad" id="services">
-      <p className="section-label">03 / WHAT WE DO</p>
+      <p className="section-label">04 / WHAT WE DO</p>
       <div className="services-content reveal"><h2>Thoughtful creative.<br /><em>Made accessible.</em></h2><p className="services-intro">From the first spark to the final detail, we help ideas find their clearest expression.</p>
         <div className="service-list">{services.map(([number, title, description]) =>
           <div className="service-row" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p><b>↗</b></div>
@@ -345,7 +360,7 @@ function App() {
     </section>
 
     <section className="founder section-pad" id="founder">
-      <div className="founder-top"><p className="section-label">04 / THE PERSON BEHIND IT</p><span>INDEPENDENT BY DESIGN</span></div>
+      <div className="founder-top"><p className="section-label">05 / THE PERSON BEHIND IT</p><span>INDEPENDENT BY DESIGN</span></div>
       <div className="founder-content reveal">
         <div className="founder-portrait">
           <div className="portrait-fallback">M<span>.</span></div>
@@ -359,7 +374,7 @@ function App() {
 
     <section className="contact section-pad" id="contact">
       <div className="contact-orbit"><span>F</span></div>
-      <p className="section-label">05 / YOUR TURN</p><h2>Have an idea?<br /><em>Let's give it form.</em></h2>
+      <p className="section-label">06 / YOUR TURN</p><h2>Have an idea?<br /><em>Let's give it form.</em></h2>
       <p className="contact-copy">Tell us what you're imagining. We'll take it from there.</p>
       <a className="contact-link" href="mailto:manaal.o@icloud.com?subject=FORMAE%20Project%20Enquiry">START A CONVERSATION <span>↗</span></a>
       <footer><a className="wordmark" href="#top">FORMAE<span>®</span></a><span>IDEAS, MADE VISIBLE.</span><a href="#top">BACK TO TOP ↑</a><small>© FORMAE 2026 · MANAAL SYED</small></footer>
