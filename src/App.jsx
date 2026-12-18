@@ -295,6 +295,35 @@ function App() {
         rotate: 360, scale: 1.12, ease: "none",
         scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: 1 }
       });
+
+      // Deeper editorial scroll choreography
+      gsap.utils.toArray(".project-art").forEach((element, index) => {
+        gsap.fromTo(element,
+          { clipPath: "inset(12% 8% 12% 8% round 2px)", y: 90, scale: .92 },
+          { clipPath: "inset(0% 0% 0% 0% round 2px)", y: 0, scale: 1, ease: "none",
+            scrollTrigger: { trigger: element, start: "top 92%", end: "top 34%", scrub: 1.1 } }
+        );
+        gsap.to(element.querySelectorAll(".sovn-word, .morph-word, .index-name"), {
+          y: index % 2 ? -34 : 34, ease: "none",
+          scrollTrigger: { trigger: element, start: "top bottom", end: "bottom top", scrub: 1.2 }
+        });
+      });
+      gsap.utils.toArray(".section-heading h2, .about-heading h2, .founder-copy h2, .contact h2").forEach((heading) => {
+        gsap.fromTo(heading, { y: 70, skewY: 4, transformOrigin: "left bottom" }, {
+          y: 0, skewY: 0, ease: "none",
+          scrollTrigger: { trigger: heading, start: "top 92%", end: "top 48%", scrub: .85 }
+        });
+      });
+      gsap.utils.toArray(".about-values span, .founder-foot span, .hero-topline span").forEach((item) => {
+        gsap.fromTo(item, { letterSpacing: ".28em", opacity: .25 }, {
+          letterSpacing: ".12em", opacity: 1, ease: "none",
+          scrollTrigger: { trigger: item, start: "top 95%", end: "top 65%", scrub: .6 }
+        });
+      });
+      gsap.to(".contact", {
+        borderTopLeftRadius: "42px", borderTopRightRadius: "42px",
+        scrollTrigger: { trigger: ".contact", start: "top bottom", end: "top top", scrub: 1 }
+      });
     });
     return () => ctx.revert();
   }, []);
