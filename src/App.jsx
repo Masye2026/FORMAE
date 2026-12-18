@@ -12,6 +12,18 @@ const services = [
   ["04", "Digital presence", "Websites and digital experiences with personality."]
 ];
 
+function makeSpiralPath(turns = 5.35, phase = 0, startRadius = 10, endRadius = 465) {
+  const steps = 620;
+  const points = [];
+  for (let i = 0; i <= steps; i++) {
+    const progress = i / steps;
+    const angle = phase + progress * turns * Math.PI * 2;
+    const radius = startRadius + progress * (endRadius - startRadius);
+    points.push(`${(500 + Math.cos(angle) * radius).toFixed(2)} ${(500 + Math.sin(angle) * radius).toFixed(2)}`);
+  }
+  return `M ${points[0]} L ${points.slice(1).join(" L ")}`;
+}
+
 function SculptureStage() {
   const mount = useRef(null);
   const [ready, setReady] = useState(false);
@@ -327,9 +339,9 @@ function App() {
         }
       });
       passageMotion.fromTo(".spiral-artwork", {
-        scale: .34, rotation: -24, z: -650, opacity: .72
+        scale: .34, rotation: -18, z: -520, opacity: .8
       }, {
-        scale: 5.4, rotation: 118, z: 420, opacity: 1, ease: "none"
+        scale: 4.6, rotation: 92, z: 360, opacity: 1, ease: "none"
       }, 0);
       passageMotion.fromTo(".spiral-ribbon", {
         strokeDashoffset: 0, rotate: -12
@@ -342,7 +354,8 @@ function App() {
         y: -85, opacity: 1, scale: .82, ease: "none"
       }, .08);
       passageMotion.to(".spiral-copy", { opacity: 0, ease: "none" }, .58);
-      passageMotion.to(".spiral-exit", { opacity: 1, ease: "none" }, .68);
+      passageMotion.to(".spiral-exit", { opacity: 1, ease: "none" }, .66);
+      passageMotion.to(".spiral-artwork", { opacity: .08, ease: "none" }, .78);
 
       gsap.utils.toArray(".project-art").forEach((element, index) => {
         gsap.fromTo(element, { scale: .9, rotate: index ? 5 : -4 }, {
@@ -568,8 +581,8 @@ function App() {
 
     <section className="manifesto section-pad" id="studio">
       <div className="manifesto-orbit"><span>F</span></div>
-      <div className="manifesto-head reveal"><p className="section-label">01 / THE STUDIO</p><h2>Not just<br /><em>something</em><br />to look at.</h2></div>
-      <div className="manifesto-copy reveal"><p>Good work lives where clear thinking meets curiosity. We bring ideas into focus through thoughtful design, distinctive identities and digital experiences that feel considered from the first detail to the last.</p><span>THOUGHTFUL BY DESIGN · CURIOUS BY NATURE</span></div>
+      <div className="manifesto-head reveal"><p className="section-label">01 / THE STUDIO</p><h2>Not here<br /><em>to blend</em><br />in.</h2></div>
+      <div className="manifesto-copy reveal"><p>We turn the interesting bit into the whole point. A sharper identity, a campaign with a pulse, a digital experience people actually remember. No copy-paste solutions. No designing just to fill space.</p><span>LESS TEMPLATE. MORE YOU.</span></div>
     </section>
 
 
@@ -581,15 +594,16 @@ function App() {
       <div className="spiral-viewport">
         <svg className="spiral-artwork" viewBox="0 0 1000 1000" aria-hidden="true">
           <defs>
-            <linearGradient id="formaPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#ff72c6"/><stop offset="48%" stopColor="#a78bfa"/><stop offset="100%" stopColor="#4cccf3"/></linearGradient>
+            <linearGradient id="formaPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#ff72c6"/><stop offset="52%" stopColor="#f9a5d9"/><stop offset="100%" stopColor="#a78bfa"/></linearGradient>
             <linearGradient id="formaBlue" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stopColor="#4cccf3"/><stop offset="52%" stopColor="#a78bfa"/><stop offset="100%" stopColor="#ff72c6"/></linearGradient>
-            <linearGradient id="formaLavender" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stopColor="#a78bfa"/><stop offset="50%" stopColor="#ff72c6"/><stop offset="100%" stopColor="#4cccf3"/></linearGradient>
+            <linearGradient id="formaLavender" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#a78bfa"/><stop offset="48%" stopColor="#ff72c6"/><stop offset="100%" stopColor="#4cccf3"/></linearGradient>
           </defs>
-          <g fill="none" strokeLinecap="round">
-            <path className="spiral-ribbon ribbon-one" d="M500 500 C500 350 650 300 760 390 C900 505 820 720 650 790 C400 890 160 700 190 440 C220 160 520 80 760 210 C1020 360 1030 720 800 900" stroke="url(#formaPink)"/>
-            <path className="spiral-ribbon ribbon-two" d="M500 500 C500 350 650 300 760 390 C900 505 820 720 650 790 C400 890 160 700 190 440 C220 160 520 80 760 210 C1020 360 1030 720 800 900" stroke="url(#formaBlue)"/>
-            <path className="spiral-ribbon ribbon-three" d="M500 500 C500 350 650 300 760 390 C900 505 820 720 650 790 C400 890 160 700 190 440 C220 160 520 80 760 210 C1020 360 1030 720 800 900" stroke="url(#formaLavender)"/>
+          <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path className="spiral-ribbon ribbon-one" d={makeSpiralPath(5.35, -.28)} stroke="url(#formaPink)"/>
+            <path className="spiral-ribbon ribbon-two" d={makeSpiralPath(5.35, 1.82, 14, 462)} stroke="url(#formaBlue)"/>
+            <path className="spiral-ribbon ribbon-three" d={makeSpiralPath(5.35, 3.92, 18, 454)} stroke="url(#formaLavender)"/>
           </g>
+          <circle className="spiral-centre" cx="500" cy="500" r="12"/>
         </svg>
         <div className="spiral-copy">
           <span>02 / THE IN-BETWEEN</span>
@@ -606,20 +620,20 @@ function App() {
       <p className="section-label">A POINT OF VIEW, IN MOTION</p>
       <div className="kinetic-line"><span>MAKE</span><i>✳</i><span>ROOM</span></div>
       <div className="kinetic-line outline-line"><span>FOR</span><i>✳</i><span>THE</span><span>UNEXPECTED.</span></div>
-      <p className="kinetic-foot">WE LIKE IDEAS WITH A LITTLE CHARACTER.</p>
+      <p className="kinetic-foot">IF IT COULD BELONG TO ANYONE, START AGAIN.</p>
     </section>
 
 
     <section className="about section-pad" id="about">
       <div className="about-heading reveal">
         <p className="section-label">02 / A LITTLE MORE ABOUT US</p>
-        <h2>Creative thinking.<br /><em>Made tangible.</em></h2>
-        <p className="about-lede">FORMAE is an independent creative studio turning thoughtful ideas into identities, stories and digital experiences people can connect with.</p>
+        <h2>Good ideas.<br /><em>Strong character.</em></h2>
+        <p className="about-lede">We make brands easier to recognise, harder to confuse and much more interesting to spend time with.</p>
       </div>
       <div className="about-body">
-        <div className="about-note reveal"><span className="about-index">01 — WHAT WE ARE</span><h3>A studio for ideas with a point of view.</h3><p>We bring strategy, design and storytelling together to help businesses express what makes them different. Every project starts with listening, asking better questions and finding the idea at its centre.</p></div>
-        <div className="about-note reveal"><span className="about-index">02 — WHO WE WORK WITH</span><h3>People building something meaningful.</h3><p>From new ventures finding their voice to growing businesses ready for a clearer presence, we work with small businesses, founders and teams who care about how their ideas meet the world.</p></div>
-        <div className="about-note reveal"><span className="about-index">03 — HOW WE THINK</span><h3>Clear purpose. Distinctive expression.</h3><p>We look beyond what is expected. We get to the heart of the brief, shape a considered direction, then build a visual language that feels recognisable, useful and full of character.</p></div>
+        <div className="about-note reveal"><span className="about-index">01 — WHAT WE ARE</span><h3>Not another lookalike brand.</h3><p>We find the detail that makes a business itself, then build the visual language around it — from the first sketch to the final screen.</p></div>
+        <div className="about-note reveal"><span className="about-index">02 — WHO WE WORK WITH</span><h3>For the ones making moves.</h3><p>New businesses, growing teams and people with a good idea they cannot stop thinking about. Big or small, the brief starts with what makes you different.</p></div>
+        <div className="about-note reveal"><span className="about-index">03 — HOW WE THINK</span><h3>A reason behind every choice.</h3><p>We ask what needs to be said, what can be left out and what deserves to be impossible to ignore. Then we make every choice earn its place.</p></div>
       </div>
       <div className="about-values"><span>CURIOUS BY NATURE</span><i>✳</i><span>THOUGHTFUL BY DESIGN</span><i>✳</i><span>OPEN TO THE UNEXPECTED</span></div>
     </section>
@@ -644,7 +658,7 @@ function App() {
 
     <section className="services section-pad" id="services">
       <p className="section-label">04 / WHAT WE DO</p>
-      <div className="services-content reveal"><h2>Thoughtful creative.<br /><em>Made accessible.</em></h2><p className="services-intro">From the first spark to the final detail, we help ideas find their clearest expression.</p>
+      <div className="services-content reveal"><h2>Thoughtful creative.<br /><em>Made accessible.</em></h2><p className="services-intro">Small details. Strong point of view. Work that knows what it is.</p>
         <div className="service-list">{services.map(([number, title, description]) =>
           <div className="service-row" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p><b>↗</b></div>
         )}</div>
@@ -667,7 +681,7 @@ function App() {
     <section className="contact section-pad" id="contact">
       <div className="contact-orbit"><span>F</span></div>
       <p className="section-label">06 / YOUR TURN</p><h2>Have an idea?<br /><em>Let's give it form.</em></h2>
-      <p className="contact-copy">Tell us what you're imagining. We'll take it from there.</p>
+      <p className="contact-copy">Have a half-formed idea, a clear brief or just a feeling something could be better? Start there.</p>
       <a className="contact-link" href="mailto:manaal.o@icloud.com?subject=FORMAE%20Project%20Enquiry">START A CONVERSATION <span>↗</span></a>
       <footer><a className="wordmark" href="#top">FORMAE<span>™</span></a><span>IDEAS, MADE VISIBLE.</span><a href="#top">BACK TO TOP ↑</a><small>© FORMAE 2026 · MANAAL SYED</small></footer>
     </section>
