@@ -269,3 +269,31 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
 @media (pointer: coarse), (hover: none) {
   .custom-cursor { display: none !important; }
 }
+
+
+/* Scroll progress + magnetic interaction details */
+.scroll-progress {
+  position: fixed;
+  z-index: 10001;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  pointer-events: none;
+  background: #ffffff16;
+}
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff72c6 0%, #a78bfa 52%, #4cccf3 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+@media (pointer: coarse), (hover: none) {
+  .scroll-progress { height: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress span { transform: scaleX(1); }
+}
