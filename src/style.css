@@ -721,3 +721,89 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
   .universe-copy h2 { font-size:16vw; }
   .astronaut-caption { right:7vw;bottom:12%; }
 }
+
+
+/* FLUID EDITORIAL PASSAGE — no extra 3D scene; opening hero and ticker untouched. */
+.liquid-section {
+  position: relative;
+  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: #080808;
+  background: #f8f3fa;
+}
+.liquid-topline,.liquid-bottom {
+  position:absolute; z-index:5; left:6vw; right:6vw;
+  display:flex; justify-content:space-between; align-items:center;
+  color:#30283b99; font:9px var(--utility-face); letter-spacing:.16em;
+}
+.liquid-topline { top:32px; }
+.liquid-topline span:first-child { color:#b34c91; }
+.liquid-bottom { bottom:28px; }
+.liquid-stage { position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; }
+.liquid-filter { position:absolute; width:0; height:0; }
+.liquid-surface {
+  position:absolute; width:min(76vw,980px); aspect-ratio:1.18;
+  left:50%; top:50%; transform:translate(-50%,-50%) rotate(-8deg);
+  border-radius:58% 42% 48% 52% / 45% 55% 45% 55%;
+  overflow:hidden; isolation:isolate;
+  filter:url(#forma-water-distort) drop-shadow(0 45px 90px #8d68bb30);
+  will-change:transform,border-radius;
+  background:#a78bfa;
+}
+.liquid-colour { position:absolute; inset:-16%; border-radius:50%; mix-blend-mode:screen; filter:blur(24px); }
+.liquid-pink {
+  background:radial-gradient(ellipse at 38% 42%,#ff72c6 0%,#ff72c6d9 18%,transparent 57%);
+  animation:water-drift-one 13s ease-in-out infinite alternate;
+}
+.liquid-blue {
+  background:radial-gradient(ellipse at 66% 58%,#4cccf3 0%,#4cccf3d9 22%,transparent 60%);
+  animation:water-drift-two 16s ease-in-out infinite alternate;
+}
+.liquid-lilac {
+  background:radial-gradient(ellipse at 52% 48%,#a78bfa 0%,#a78bfae8 24%,transparent 66%);
+  animation:water-drift-three 18s ease-in-out infinite alternate;
+}
+.liquid-gloss {
+  position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(128deg,#fff9 0%,transparent 25%,#fff2 43%,transparent 62%,#fff5 100%);
+  mix-blend-mode:soft-light; opacity:.72;
+}
+.liquid-edge {
+  position:absolute; width:min(82vw,1080px); aspect-ratio:1.2;
+  left:50%; top:50%; transform:translate(-50%,-50%) rotate(12deg);
+  border:1px solid #fffefaad; border-radius:42% 58% 56% 44% / 52% 42% 58% 48%;
+  box-shadow:0 0 0 22px #ffffff25,0 0 0 44px #a78bfa12;
+  pointer-events:none; will-change:transform,opacity;
+}
+.liquid-copy {
+  position:relative; z-index:3; text-align:center; pointer-events:none;
+  text-shadow:0 2px 28px #fff8;
+}
+.liquid-copy>p { margin:0 0 22px; color:#30283b; font:9px var(--utility-face); letter-spacing:.2em; }
+.liquid-copy h2 { margin:0; font:400 clamp(76px,12vw,168px)/.78 var(--display-face); letter-spacing:-.105em; }
+.liquid-copy h2 em { color:#fffefa; font:italic 400 1.1em var(--editorial-face); letter-spacing:-.07em; }
+.liquid-copy>span { display:block; margin-top:34px; color:#30283b; font:8px var(--utility-face); letter-spacing:.16em; }
+.liquid-index {
+  position:absolute; z-index:4; right:7vw; bottom:15%; display:flex; flex-direction:column;
+  gap:7px; color:#fffefa; font:9px var(--utility-face); letter-spacing:.15em; text-align:right;
+}
+.liquid-index span { color:#fffefaad; font-size:7px; }
+@keyframes water-drift-one { from { transform:translate(-7%,-5%) scale(1.02) rotate(-8deg); } to { transform:translate(8%,7%) scale(1.2) rotate(12deg); } }
+@keyframes water-drift-two { from { transform:translate(8%,6%) scale(1.08) rotate(8deg); } to { transform:translate(-8%,-7%) scale(1.18) rotate(-10deg); } }
+@keyframes water-drift-three { from { transform:translate(0,8%) scale(1.1); } to { transform:translate(5%,-8%) scale(1.24) rotate(8deg); } }
+@media(max-width:700px) {
+  .liquid-topline,.liquid-bottom { left:6vw; right:6vw; font-size:7px; }
+  .liquid-topline { top:22px; }
+  .liquid-bottom { bottom:20px; }
+  .liquid-surface { width:145vw; aspect-ratio:1.05; }
+  .liquid-edge { width:155vw; }
+  .liquid-copy h2 { font-size:22vw; }
+  .liquid-copy>span { max-width:230px; margin:28px auto 0; line-height:1.8; }
+  .liquid-index { right:7vw; bottom:12%; font-size:7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .liquid-colour { animation:none; }
+  .liquid-surface,.liquid-edge { will-change:auto; }
+}
