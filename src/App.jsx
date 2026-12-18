@@ -264,6 +264,25 @@ function App() {
       });
       gsap.to(".sable-orbit", { rotate: 28, ease: "none", scrollTrigger: { trigger: ".sable-art", start: "top bottom", end: "bottom top", scrub: 1.2 } });
       gsap.to(".form-orbit", { rotate: -22, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".form-art", start: "top bottom", end: "bottom top", scrub: 1.2 } });
+
+      gsap.utils.toArray(".about-note").forEach((element, index) => {
+        gsap.fromTo(element, { y: 90, rotation: index === 1 ? 3 : -2, opacity: 0 }, {
+          y: 0, rotation: 0, opacity: 1, ease: "power2.out",
+          scrollTrigger: { trigger: element, start: "top 92%", end: "top 58%", scrub: .8 }
+        });
+      });
+      gsap.to(".sovn-orbit, .index-orbit", {
+        rotation: 360, ease: "none",
+        scrollTrigger: { trigger: ".work", start: "top bottom", end: "bottom top", scrub: 1.4 }
+      });
+      gsap.to(".morph-body", {
+        y: -24, rotation: 18, scale: 1.13, ease: "none",
+        scrollTrigger: { trigger: ".morph-art", start: "top bottom", end: "bottom top", scrub: 1 }
+      });
+      gsap.to(".founder-portrait", {
+        y: -35, ease: "none",
+        scrollTrigger: { trigger: ".founder", start: "top bottom", end: "bottom top", scrub: 1 }
+      });
       gsap.to(".contact-orbit", {
         rotate: 360, scale: 1.12, ease: "none",
         scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: 1 }
@@ -338,16 +357,21 @@ function App() {
     </section>
 
     <section className="work section-pad" id="work">
-      <div className="section-heading reveal"><div><p className="section-label">03 / SELECTED WORK</p><h2>Ideas taking<br /><em>their own shape.</em></h2></div><p>A selection of concepts, experiments and visual directions from the FORMAE studio.</p></div>
+      <div className="section-heading reveal"><div><p className="section-label">03 / SELECTED WORK</p><h2>Ideas taking<br /><em>their own shape.</em></h2></div><p>Selected independent projects and experiments — each labelled by its actual stage and scope.</p></div>
+
       <article className="work-card reveal">
-        <div className="project-art sable-art"><div className="sable-orbit"></div><span className="sable-word">SABLE<sup>®</sup></span><i>THE ART OF SLOW LIVING</i><small>01 / IDENTITY STUDY</small></div>
-        <div className="project-caption"><div><span>CONCEPT PROJECT · HOSPITALITY</span><h3>A softer kind<br />of everyday.</h3></div><p>An identity exploration built around quiet confidence, tactile details and a slower rhythm.</p></div>
+        <div className="project-art sovn-art"><div className="sovn-moon"></div><div className="sovn-orbit"></div><span className="sovn-word">SØVN<span>SLEEP</span></span><i>UNDERSTAND · IMPROVE · REST</i><small>01 / DIGITAL PRODUCT</small><b className="sovn-luna">✳</b></div>
+        <div className="project-caption"><div><span>INDEPENDENT PROJECT · SLEEP TECHNOLOGY</span><h3>Rest, reimagined.</h3></div><p>A sleep-tech concept exploring tracking, personal insights and Luna — a conversational companion designed to make sleep feel easier to understand.</p></div>
       </article>
       <article className="work-card reveal">
-        <div className="project-art form-art"><div className="form-orbit"></div><span className="form-letter">F</span><i>FORM FOLLOWS FEELING</i><small>Nº 001 / ART DIRECTION</small></div>
-        <div className="project-caption"><div><span>CREATIVE EXPERIMENT · ART DIRECTION</span><h3>Shape a feeling.</h3></div><p>A study in material, movement and the expressive potential of a single letterform.</p></div>
+        <div className="project-art morph-art"><div className="morph-shadow"></div><div className="morph-body"><i></i><i></i></div><span className="morph-word">MORPH</span><small>02 / INTERACTIVE 3D PROTOTYPE</small><b>TOUCH · SHAPE · PLAY</b></div>
+        <div className="project-caption"><div><span>EXPERIMENTAL INTERACTION · 3D</span><h3>A little form<br />of its own.</h3></div><p>A browser-based 3D companion experiment with a soft, mouldable character, expressive movement and tactile interaction.</p></div>
       </article>
-      <p className="work-note">CONCEPT WORK IS CLEARLY LABELLED. MORE IS COMING INTO FORM.</p>
+      <article className="work-card reveal">
+        <div className="project-art index-art"><div className="index-orbit"></div><span className="index-number">3</span><span className="index-name">IND3X</span><small>03 / VISUAL IDENTITY STUDY</small><b>FORM / FUNCTION / FUTURE</b></div>
+        <div className="project-caption"><div><span>IDENTITY EXPLORATION · TECHNOLOGY</span><h3>Designed to<br />stand apart.</h3></div><p>A visual direction exploring precision, geometric typography and a confident technology-led identity system.</p></div>
+      </article>
+      <p className="work-note">INDEPENDENT PROJECTS · CONCEPTS · PROTOTYPES</p>
     </section>
 
     <section className="services section-pad" id="services">
