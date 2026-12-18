@@ -320,32 +320,29 @@ function App() {
         scrollTrigger: {
           trigger: ".spiral-passage",
           start: "top top",
-          end: "+=180%",
+          end: "+=230%",
           scrub: 1,
           pin: ".spiral-viewport",
           anticipatePin: 1
         }
       });
-      passageMotion.fromTo(".spiral-tunnel", {
-        scale: .28, rotation: -28, z: -900, opacity: .55
+      passageMotion.fromTo(".spiral-artwork", {
+        scale: .34, rotation: -24, z: -650, opacity: .72
       }, {
-        scale: 2.5, rotation: 42, z: 260, opacity: 1, ease: "none"
+        scale: 5.4, rotation: 118, z: 420, opacity: 1, ease: "none"
       }, 0);
-      passageMotion.fromTo(".spiral-ring", {
-        rotateZ: (index) => index * 19 - 50,
-        scale: .55
+      passageMotion.fromTo(".spiral-ribbon", {
+        strokeDashoffset: 0, rotate: -12
       }, {
-        rotateZ: (index) => index * 19 + 95,
-        scale: 1.18,
-        stagger: .006,
-        ease: "none"
+        strokeDashoffset: -520, rotate: 28, ease: "none"
       }, 0);
       passageMotion.fromTo(".spiral-copy", {
-        y: 90, opacity: 0, scale: .88
+        y: 55, opacity: 0, scale: .92
       }, {
-        y: -35, opacity: 1, scale: 1, ease: "none"
-      }, .18);
-      passageMotion.to(".spiral-core", { scale: .12, opacity: .15, ease: "none" }, .25);
+        y: -85, opacity: 1, scale: .82, ease: "none"
+      }, .08);
+      passageMotion.to(".spiral-copy", { opacity: 0, ease: "none" }, .58);
+      passageMotion.to(".spiral-exit", { opacity: 1, ease: "none" }, .68);
 
       gsap.utils.toArray(".project-art").forEach((element, index) => {
         gsap.fromTo(element, { scale: .9, rotate: index ? 5 : -4 }, {
@@ -576,21 +573,30 @@ function App() {
     </section>
 
 
-    <section className="spiral-passage" id="passage" aria-label="A passage into the unexpected">
+    <section className="spiral-passage" id="passage" aria-label="A continuous three-colour spiral transition">
       <div className="spiral-head">
         <p className="section-label">A DIFFERENT WAY THROUGH</p>
         <span>SCROLL TO ENTER ↓</span>
       </div>
       <div className="spiral-viewport">
-        <div className="spiral-tunnel" aria-hidden="true">
-          {Array.from({ length: 18 }, (_, index) => <i className="spiral-ring" key={index} style={{ "--depth": `${index * -38}px`, "--twist": `${index * 19}deg`, "--ring-index": index }} />)}
-          <div className="spiral-core"><span>F</span></div>
-        </div>
+        <svg className="spiral-artwork" viewBox="0 0 1000 1000" aria-hidden="true">
+          <defs>
+            <linearGradient id="formaPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#ff72c6"/><stop offset="48%" stopColor="#a78bfa"/><stop offset="100%" stopColor="#4cccf3"/></linearGradient>
+            <linearGradient id="formaBlue" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stopColor="#4cccf3"/><stop offset="52%" stopColor="#a78bfa"/><stop offset="100%" stopColor="#ff72c6"/></linearGradient>
+            <linearGradient id="formaLavender" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stopColor="#a78bfa"/><stop offset="50%" stopColor="#ff72c6"/><stop offset="100%" stopColor="#4cccf3"/></linearGradient>
+          </defs>
+          <g fill="none" strokeLinecap="round">
+            <path className="spiral-ribbon ribbon-one" d="M500 500 C500 350 650 300 760 390 C900 505 820 720 650 790 C400 890 160 700 190 440 C220 160 520 80 760 210 C1020 360 1030 720 800 900" stroke="url(#formaPink)"/>
+            <path className="spiral-ribbon ribbon-two" d="M500 500 C500 350 650 300 760 390 C900 505 820 720 650 790 C400 890 160 700 190 440 C220 160 520 80 760 210 C1020 360 1030 720 800 900" stroke="url(#formaBlue)"/>
+            <path className="spiral-ribbon ribbon-three" d="M500 500 C500 350 650 300 760 390 C900 505 820 720 650 790 C400 890 160 700 190 440 C220 160 520 80 760 210 C1020 360 1030 720 800 900" stroke="url(#formaLavender)"/>
+          </g>
+        </svg>
         <div className="spiral-copy">
           <span>02 / THE IN-BETWEEN</span>
           <h2>Go beyond<br /><em>the obvious.</em></h2>
           <p>Follow the thought. Find the unexpected.</p>
         </div>
+        <div className="spiral-exit" aria-hidden="true"/>
       </div>
       <div className="spiral-foot"><span>IDEAS ARE NEVER ONE-DIMENSIONAL</span><span>KEEP GOING ↘</span></div>
     </section>
