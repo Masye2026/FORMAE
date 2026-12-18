@@ -12,18 +12,6 @@ const services = [
   ["04", "Digital presence", "Websites and digital experiences with personality."]
 ];
 
-function makeSpiralPath(turns = 5.35, phase = 0, startRadius = 10, endRadius = 465) {
-  const steps = 620;
-  const points = [];
-  for (let i = 0; i <= steps; i++) {
-    const progress = i / steps;
-    const angle = phase + progress * turns * Math.PI * 2;
-    const radius = startRadius + progress * (endRadius - startRadius);
-    points.push(`${(500 + Math.cos(angle) * radius).toFixed(2)} ${(500 + Math.sin(angle) * radius).toFixed(2)}`);
-  }
-  return `M ${points[0]} L ${points.slice(1).join(" L ")}`;
-}
-
 function SculptureStage() {
   const mount = useRef(null);
   const [ready, setReady] = useState(false);
@@ -229,7 +217,6 @@ function LiquidPassage() {
   const section = useRef(null);
   const surface = useRef(null);
   const copy = useRef(null);
-  const edge = useRef(null);
 
   useEffect(() => {
     if (!section.current || !surface.current) return;
@@ -244,7 +231,6 @@ function LiquidPassage() {
       }
     });
     motion.to(surface.current, { scale: 1.48, rotation: -13, borderRadius: "42% 58% 62% 38% / 48% 42% 58% 52%", ease: "none" }, 0);
-    motion.to(edge.current, { scale: 1.22, rotation: 18, opacity: .88, ease: "none" }, 0);
     motion.to(copy.current, { yPercent: -48, opacity: 0, ease: "none" }, .55);
     return () => {
       motion.scrollTrigger?.kill();
@@ -252,12 +238,13 @@ function LiquidPassage() {
     };
   }, []);
 
-  return <section className="liquid-section" id="experience" ref={section} aria-label="A fluid transition into the FORMAE studio">
+  return <section className="liquid-section glass-screen" id="experience" ref={section} aria-label="A fluid transition into the FORMAE studio">
     <div className="liquid-stage">
       <div className="liquid-surface" ref={surface} aria-hidden="true">
         <div className="liquid-colour liquid-pink" />
         <div className="liquid-colour liquid-blue" />
         <div className="liquid-colour liquid-lilac" />
+        <div className="liquid-glass-sheen" />
       </div>
       <div className="liquid-copy" ref={copy}>
         <h2>Let it<br /><em>flow.</em></h2>
@@ -369,45 +356,10 @@ function App() {
         rotate: 360, ease: "none",
         scrollTrigger: { trigger: ".manifesto", start: "top bottom", end: "bottom top", scrub: 1.2 }
       });
-      const passageMotion = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".spiral-passage",
-          start: "top top",
-          end: "+=230%",
-          scrub: 1,
-          pin: ".spiral-viewport",
-          anticipatePin: 1
-        }
-      });
-      passageMotion.fromTo(".spiral-artwork", {
-        scale: .34, rotation: -18, z: -520, opacity: .8
-      }, {
-        scale: 4.6, rotation: 92, z: 360, opacity: 1, ease: "none"
-      }, 0);
-      passageMotion.fromTo(".spiral-ribbon", {
-        strokeDashoffset: 0, rotate: -12
-      }, {
-        strokeDashoffset: -520, rotate: 28, ease: "none"
-      }, 0);
-      passageMotion.fromTo(".spiral-copy", {
-        y: 55, opacity: 0, scale: .92
-      }, {
-        y: -85, opacity: 1, scale: .82, ease: "none"
-      }, .08);
-      passageMotion.to(".spiral-copy", { opacity: 0, ease: "none" }, .58);
-      passageMotion.to(".spiral-exit", { opacity: 1, ease: "none" }, .66);
-      passageMotion.to(".spiral-artwork", { opacity: .08, ease: "none" }, .78);
-
       gsap.utils.toArray(".project-art").forEach((element, index) => {
         gsap.fromTo(element, { scale: .9, rotate: index ? 5 : -4 }, {
           scale: 1, rotate: 0, ease: "none",
           scrollTrigger: { trigger: element, start: "top 95%", end: "top 25%", scrub: 1 }
-        });
-      });
-      gsap.utils.toArray(".kinetic-line span").forEach((element, index) => {
-        gsap.fromTo(element, { yPercent: 110, rotate: index % 2 ? 5 : -5 }, {
-          yPercent: 0, rotate: 0, ease: "none",
-          scrollTrigger: { trigger: ".kinetic-statement", start: "top 82%", end: "center 48%", scrub: .8 }
         });
       });
       gsap.utils.toArray(".service-row").forEach((element) => {
@@ -522,25 +474,6 @@ function App() {
         });
       }
 
-      // Pin the oversized statement briefly so it becomes a scroll-led scene.
-      if (window.innerWidth > 760 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const statement = gsap.timeline({
-          scrollTrigger: {
-            trigger: ".kinetic-statement",
-            start: "top top",
-            end: "+=105%",
-            scrub: 1,
-            pin: true,
-            anticipatePin: 1
-          }
-        });
-        statement
-          .fromTo(".kinetic-line:first-of-type", { xPercent: -12, scale: .82, opacity: .55 }, { xPercent: 0, scale: 1, opacity: 1, ease: "none" }, 0)
-          .fromTo(".kinetic-line.outline-line", { xPercent: 14, scale: .86, opacity: .45 }, { xPercent: 0, scale: 1, opacity: 1, ease: "none" }, 0)
-          .fromTo(".kinetic-orb", { rotation: -100, scale: .4, opacity: .25 }, { rotation: 250, scale: 1.25, opacity: 1, ease: "none" }, 0)
-          .fromTo(".kinetic-foot", { y: 45, opacity: 0 }, { y: 0, opacity: 1, ease: "none" }, .25);
-      }
-
       // Deeper editorial scroll choreography
       gsap.utils.toArray(".project-art").forEach((element, index) => {
         gsap.fromTo(element,
@@ -621,52 +554,14 @@ function App() {
     <section className="flow-strip" aria-label="FORMAE creative studio"><div className="flow-track"><span>MAKE IT MATTER ✳</span><span>THINK IN COLOUR ✳</span><span>BREAK THE GRID ✳</span><span>MAKE IT MATTER ✳</span><span>THINK IN COLOUR ✳</span><span>BREAK THE GRID ✳</span></div></section>
     <LiquidPassage />
 
-    <section className="manifesto section-pad" id="studio">
+    <section className="manifesto section-pad glass-screen" id="studio">
       <div className="manifesto-orbit"><span>F</span></div>
       <div className="manifesto-head reveal"><p className="section-label">01 / THE STUDIO</p><h2>Not here<br /><em>to blend</em><br />in.</h2></div>
       <div className="manifesto-copy reveal"><p>FORMAE is an independent creative studio making brands, campaigns and digital experiences. We help businesses find a clear point of view, then turn it into identity systems, social content and websites people remember.</p><span>BRAND IDENTITY · CAMPAIGNS · DIGITAL</span></div>
     </section>
 
 
-    <section className="spiral-passage" id="passage" aria-label="A continuous three-colour spiral transition">
-      <div className="spiral-head">
-        <p className="section-label">A DIFFERENT WAY THROUGH</p>
-        <span>SCROLL TO ENTER ↓</span>
-      </div>
-      <div className="spiral-viewport">
-        <svg className="spiral-artwork" viewBox="0 0 1000 1000" aria-hidden="true">
-          <defs>
-            <linearGradient id="formaPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#ff72c6"/><stop offset="52%" stopColor="#f9a5d9"/><stop offset="100%" stopColor="#a78bfa"/></linearGradient>
-            <linearGradient id="formaBlue" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stopColor="#4cccf3"/><stop offset="52%" stopColor="#a78bfa"/><stop offset="100%" stopColor="#ff72c6"/></linearGradient>
-            <linearGradient id="formaLavender" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#a78bfa"/><stop offset="48%" stopColor="#ff72c6"/><stop offset="100%" stopColor="#4cccf3"/></linearGradient>
-          </defs>
-          <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path className="spiral-ribbon ribbon-one" d={makeSpiralPath(5.35, -.28)} stroke="url(#formaPink)"/>
-            <path className="spiral-ribbon ribbon-two" d={makeSpiralPath(5.35, 1.82, 14, 462)} stroke="url(#formaBlue)"/>
-            <path className="spiral-ribbon ribbon-three" d={makeSpiralPath(5.35, 3.92, 18, 454)} stroke="url(#formaLavender)"/>
-          </g>
-          <circle className="spiral-centre" cx="500" cy="500" r="12"/>
-        </svg>
-        <div className="spiral-copy">
-          <span>02 / THE IN-BETWEEN</span>
-          <h2>Go beyond<br /><em>the obvious.</em></h2>
-          <p>Follow the thought. Find the unexpected.</p>
-        </div>
-        <div className="spiral-exit" aria-hidden="true"/>
-      </div>
-      <div className="spiral-foot"><span>IDEAS ARE NEVER ONE-DIMENSIONAL</span><span>KEEP GOING ↘</span></div>
-    </section>
-
-    <section className="kinetic-statement" aria-label="Our approach">
-      <div className="kinetic-orb" aria-hidden="true">✳</div>
-      <p className="section-label">A POINT OF VIEW, IN MOTION</p>
-      <div className="kinetic-line"><span>MAKE</span><i>✳</i><span>ROOM</span></div>
-      <div className="kinetic-line outline-line"><span>FOR</span><i>✳</i><span>THE</span><span>UNEXPECTED.</span></div>
-      <p className="kinetic-foot">IF IT COULD BELONG TO ANYONE, START AGAIN.</p>
-    </section>
-
-
-    <section className="about section-pad" id="about">
+    <section className="about section-pad glass-screen" id="about">
       <div className="about-heading reveal">
         <p className="section-label">02 / A LITTLE MORE ABOUT US</p>
         <h2>Good ideas.<br /><em>Strong character.</em></h2>
@@ -680,7 +575,7 @@ function App() {
       <div className="about-values"><span>CURIOUS BY NATURE</span><i>✳</i><span>THOUGHTFUL BY DESIGN</span><i>✳</i><span>OPEN TO THE UNEXPECTED</span></div>
     </section>
 
-    <section className="work section-pad" id="work">
+    <section className="work section-pad glass-screen" id="work">
       <div className="section-heading reveal"><div><p className="section-label">03 / SELECTED WORK</p><h2>Ideas taking<br /><em>their own shape.</em></h2></div><p>Selected independent projects and experiments — each labelled by its actual stage and scope.</p></div>
 
       <article className="work-card reveal">
@@ -698,7 +593,7 @@ function App() {
       <p className="work-note">INDEPENDENT PROJECTS · CONCEPTS · PROTOTYPES</p>
     </section>
 
-    <section className="services section-pad" id="services">
+    <section className="services section-pad glass-screen" id="services">
       <p className="section-label">04 / WHAT WE DO</p>
       <div className="services-content reveal"><h2>Thoughtful creative.<br /><em>Made accessible.</em></h2><p className="services-intro">Small details. Strong point of view. Work that knows what it is.</p>
         <div className="service-list">{services.map(([number, title, description]) =>
@@ -707,7 +602,7 @@ function App() {
       </div>
     </section>
 
-    <section className="founder section-pad" id="founder">
+    <section className="founder section-pad glass-screen" id="founder">
       <div className="founder-top"><p className="section-label">05 / THE PERSON BEHIND IT</p><span>INDEPENDENT BY DESIGN</span></div>
       <div className="founder-content reveal">
         <div className="founder-portrait">
@@ -720,7 +615,7 @@ function App() {
       <div className="founder-foot"><span>FORMAE / FOUNDER-LED</span><span>UAE · WORKING EVERYWHERE</span></div>
     </section>
 
-    <section className="contact section-pad" id="contact">
+    <section className="contact section-pad glass-screen" id="contact">
       <div className="contact-orbit"><span>F</span></div>
       <p className="section-label">06 / YOUR TURN</p><h2>Have an idea?<br /><em>Let's give it form.</em></h2>
       <p className="contact-copy">Have a half-formed idea, a clear brief or just a feeling something could be better? Start there.</p>
