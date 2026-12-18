@@ -832,6 +832,7 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
 /* LIQUID GLASS SYSTEM — every screen after the preserved hero and ticker. */
 .glass-screen { position:relative; isolation:isolate; }
 .glass-screen::before {
+  display:block;
   content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:.16;
   background:
     radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.48),transparent 38%),
@@ -941,7 +942,6 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
   background-position:0% 50%,100% 50%,0% 0%;
   animation:forma-waterlight 22s ease-in-out infinite alternate;
 }
-.glass-screen > * { position:relative; z-index:1; }
 @keyframes forma-waterlight {
   0% { background-position:0% 48%,100% 52%,0% 0%; }
   100% { background-position:100% 54%,0% 46%,100% 0%; }
