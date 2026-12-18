@@ -105,3 +105,19 @@ body{background:#080808}.nav{background:#080808;color:#fff;border-bottom:1px sol
  .sable-art:before,.form-art:before{width:62vw;height:62vw}
  .founder-portrait{box-shadow:10px 10px 0 #ff72c6}
 }
+
+/* Studio information — editorial layout with clear, useful detail */
+.about{background:#f4f0e8;color:#101010;position:relative;overflow:hidden}
+.about-heading{display:grid;grid-template-columns:1fr 1fr;column-gap:8vw;align-items:end}
+.about-heading .section-label{grid-column:1/-1;margin:0 0 48px;color:#e846a3}
+.about-heading h2{font-size:clamp(58px,8vw,112px);line-height:.9;letter-spacing:-.085em;font-weight:600;margin:0}
+.about-heading h2 em{font-family:'Playfair Display',serif;font-weight:500;color:#e846a3}
+.about-lede{font-size:clamp(16px,1.7vw,21px);line-height:1.65;max-width:430px;margin:0 0 8px;color:#45443f}
+.about-body{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:100px}
+.about-note{border-top:1px solid #10101055;padding-top:18px;position:relative}
+.about-index{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#777}
+.about-note h3{font-size:clamp(24px,2.8vw,37px);line-height:1.06;letter-spacing:-.06em;font-weight:500;margin:42px 0 18px;max-width:300px}
+.about-note p{font-size:13px;line-height:1.9;color:#62615b;max-width:330px;margin:0}
+.about-values{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:95px;padding:20px 0;border-top:1px solid #10101035;border-bottom:1px solid #10101035;font:9px 'DM Mono',monospace;letter-spacing:.12em}
+.about-values i{font-style:normal;color:#e846a3;font-size:18px}
+@media(max-width:800px){.about-heading{grid-template-columns:1fr;gap:28px}.about-heading .section-label{margin-bottom:18px}.about-lede{max-width:520px}.about-body{grid-template-columns:1fr;gap:42px;margin-top:65px}.about-note h3{margin:24px 0 14px;max-width:450px}.about-values{flex-wrap:wrap;justify-content:flex-start;margin-top:65px;line-height:1.8}.about-values i{margin:0 5px}}
