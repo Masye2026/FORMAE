@@ -424,12 +424,17 @@ function App() {
         scrollTrigger: { trigger: ".contact", start: "top bottom", end: "top top", scrub: 1 }
       });
     });
-    return () => {\n      gsap.utils.toArray(".nav a, .nav button, .contact-link, .text-link").forEach((element) => element._formaeMagneticCleanup?.());\n      ctx.revert();\n    };
+    return () => {
+      gsap.utils.toArray(".nav a, .nav button, .contact-link, .text-link").forEach((element) => element._formaeMagneticCleanup?.());
+      ctx.revert();
+    };
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
-  return <main id="top">\n    <div className="scroll-progress" aria-hidden="true"><span /></div>\n    <CustomCursor />
+  return <main id="top">
+    <div className="scroll-progress" aria-hidden="true"><span /></div>
+    <CustomCursor />
     <nav className="nav">
       <a className="wordmark" href="#top" onClick={closeMenu}>FORMAE<span>®</span></a>
       <button className={`menu-toggle ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>
