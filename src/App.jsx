@@ -44,7 +44,7 @@ function SculptureStage() {
     const fill = new THREE.PointLight(0xd4c5a8, 42, 18);
     fill.position.set(4, -2, 5);
     scene.add(fill);
-    const rim = new THREE.PointLight(0x777c69, 26, 15);
+    const rim = new THREE.PointLight(0x55c9ef, 38, 15);
     rim.position.set(-4, 1, -2);
     scene.add(rim);
 
@@ -73,16 +73,16 @@ function SculptureStage() {
     }
     blobGeo.computeVertexNormals();
 
-    const blob = add(blobGeo, material("#b6a991", .18, .22), [-3.05, .65, .1], 1.08, "stone form");
+    const blob = add(blobGeo, material("#42c9f4", .42, .13), [-3.05, .65, .1], 1.08, "stone form");
     blob.rotation.set(.3, .2, -.2);
 
-    const knot = add(new THREE.TorusKnotGeometry(.78, .22, 180, 28, 2, 3), material("#777c69", .62, .2), [3.0, .55, -.2], .94, "twisted ribbon");
+    const knot = add(new THREE.TorusKnotGeometry(.78, .22, 180, 28, 2, 3), material("#ff55b7", .58, .12), [3.0, .55, -.2], .94, "twisted ribbon");
     knot.rotation.set(.65, .1, .15);
 
-    const ring = add(new THREE.TorusGeometry(.86, .2, 40, 120), material("#d7cbb7", .78, .18), [-1.45, -1.85, .3], .82, "metal loop");
+    const ring = add(new THREE.TorusGeometry(.86, .2, 40, 120), material("#a58bff", .78, .1), [-1.45, -1.85, .3], .82, "metal loop");
     ring.rotation.set(1.1, .35, -.35);
 
-    const pebble = add(new THREE.SphereGeometry(.72, 64, 48), material("#91836d", .25, .2), [1.45, 1.95, -.7], .48, "floating pebble");
+    const pebble = add(new THREE.SphereGeometry(.72, 64, 48), material("#ffe36a", .35, .16), [1.45, 1.95, -.7], .48, "floating pebble");
     pebble.scale.set(.48, .68, .42);
 
     const cubeGeo = new THREE.BoxGeometry(1.25, 1.25, 1.25, 8, 8, 8);
@@ -95,7 +95,7 @@ function SculptureStage() {
       cp.setXYZ(i, v.x, v.y, v.z);
     }
     cubeGeo.computeVertexNormals();
-    const cube = add(cubeGeo, material("#d6d0c3", .14, .3), [3.65, -1.55, .2], .56, "soft cube");
+    const cube = add(cubeGeo, material("#ff8fd1", .3, .17), [3.65, -1.55, .2], .56, "soft cube");
     cube.rotation.set(.4, .5, .25);
 
     const raycaster = new THREE.Raycaster();
@@ -238,6 +238,8 @@ function App() {
         y: -55, scale: .975, ease: "none",
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
       });
+      gsap.to(".flow-track", { xPercent: -24, ease: "none", scrollTrigger: { trigger: ".flow-strip", start: "top bottom", end: "bottom top", scrub: 1 } });
+      gsap.utils.toArray(".manifesto-copy p, .services-intro, .project-caption h3").forEach((element) => { gsap.fromTo(element, { y: 45, opacity: 0, skewY: 3 }, { y: 0, opacity: 1, skewY: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 88%", end: "top 55%", scrub: .7 } }); });
       gsap.to(".manifesto-orbit", {
         rotate: 360, ease: "none",
         scrollTrigger: { trigger: ".manifesto", start: "top bottom", end: "bottom top", scrub: 1.2 }
@@ -277,19 +279,21 @@ function App() {
         <div className="hero-topline"><span>INDEPENDENT CREATIVE STUDIO</span><span>EST. 2026 · UAE / EVERYWHERE</span></div>
         <SculptureStage />
         <div className="hero-copy">
-          <p className="eyebrow">GOOD IDEAS DESERVE TO TAKE SHAPE.</p>
+          <p className="eyebrow">A LITTLE UNEXPECTED. A LOT OF INTENTION.</p>
           <div className="title-window"><h1>FORMAE<span>®</span></h1></div>
           <p className="hero-subtitle">Ideas, made visible.<br /><span>We shape identities, digital experiences and creative worlds with a point of view.</span></p>
         </div>
         <div className="hero-bottom">
           <span>STRATEGY / IDENTITY / DIGITAL</span>
-          <span className="drag-hint">↔ &nbsp; GRAB. PULL. LET GO.</span>
+          <span className="drag-hint">↔ &nbsp; DRAG THE OBJECTS · PLAY A LITTLE</span>
           <a href="#studio">SCROLL TO EXPLORE <b>↓</b></a>
         </div>
         <span className="edge-label edge-left">CREATIVE WITH INTENTION</span>
         <span className="edge-label edge-right">MADE TO MAKE AN IMPRESSION</span>
       </div>
     </section>
+
+    <section className="flow-strip" aria-label="FORMAE creative studio"><div className="flow-track"><span>MAKE IT MATTER ✳</span><span>THINK IN COLOUR ✳</span><span>BREAK THE GRID ✳</span><span>MAKE IT MATTER ✳</span><span>THINK IN COLOUR ✳</span><span>BREAK THE GRID ✳</span></div></section>
 
     <section className="manifesto section-pad" id="studio">
       <div className="manifesto-orbit"><span>F</span></div>
