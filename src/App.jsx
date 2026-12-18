@@ -250,6 +250,20 @@ function App() {
           scrollTrigger: { trigger: element, start: "top 95%", end: "top 25%", scrub: 1 }
         });
       });
+      gsap.utils.toArray(".kinetic-line span").forEach((element, index) => {
+        gsap.fromTo(element, { yPercent: 110, rotate: index % 2 ? 5 : -5 }, {
+          yPercent: 0, rotate: 0, ease: "none",
+          scrollTrigger: { trigger: ".kinetic-statement", start: "top 82%", end: "center 48%", scrub: .8 }
+        });
+      });
+      gsap.utils.toArray(".service-row").forEach((element) => {
+        gsap.fromTo(element, { x: 55, opacity: .25 }, {
+          x: 0, opacity: 1, ease: "power2.out",
+          scrollTrigger: { trigger: element, start: "top 92%", end: "top 65%", scrub: .6 }
+        });
+      });
+      gsap.to(".sable-orbit", { rotate: 28, ease: "none", scrollTrigger: { trigger: ".sable-art", start: "top bottom", end: "bottom top", scrub: 1.2 } });
+      gsap.to(".form-orbit", { rotate: -22, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".form-art", start: "top bottom", end: "bottom top", scrub: 1.2 } });
       gsap.to(".contact-orbit", {
         rotate: 360, scale: 1.12, ease: "none",
         scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: 1 }
@@ -299,6 +313,13 @@ function App() {
       <div className="manifesto-orbit"><span>F</span></div>
       <div className="manifesto-head reveal"><p className="section-label">01 / THE STUDIO</p><h2>Not just<br /><em>something</em><br />to look at.</h2></div>
       <div className="manifesto-copy reveal"><p>Good work lives where clear thinking meets curiosity. We bring ideas into focus through thoughtful design, distinctive identities and digital experiences that feel considered from the first detail to the last.</p><span>THOUGHTFUL BY DESIGN · CURIOUS BY NATURE</span></div>
+    </section>
+
+    <section className="kinetic-statement" aria-label="Our approach">
+      <p className="section-label">A POINT OF VIEW, IN MOTION</p>
+      <div className="kinetic-line"><span>MAKE</span><i>✳</i><span>ROOM</span></div>
+      <div className="kinetic-line outline-line"><span>FOR</span><i>✳</i><span>THE</span><span>UNEXPECTED.</span></div>
+      <p className="kinetic-foot">WE LIKE IDEAS WITH A LITTLE CHARACTER.</p>
     </section>
 
     <section className="work section-pad" id="work">
