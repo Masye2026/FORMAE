@@ -210,3 +210,62 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
   .hero-copy h1 { letter-spacing: -.105em !important; }
   .kinetic-line { letter-spacing: -.095em !important; }
 }
+
+
+/* Custom cursor — a small, tactile FORMAE signature */
+@media (pointer: fine) and (hover: hover) {
+  body, a, button, canvas { cursor: none !important; }
+  .custom-cursor {
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s ease;
+    will-change: transform;
+    mix-blend-mode: difference;
+  }
+  .custom-cursor.is-visible { opacity: 1; }
+  .cursor-core {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    background: #fff;
+    transform: scale(.42);
+    transition: transform .32s cubic-bezier(.2,.8,.2,1), background .25s ease, border-color .25s ease;
+  }
+  .custom-cursor.is-active .cursor-core {
+    background: transparent;
+    border-color: #fff;
+    transform: scale(2.9);
+  }
+  .custom-cursor.is-down .cursor-core { transform: scale(1.8); }
+  .cursor-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    font: 8px 'DM Mono', monospace;
+    letter-spacing: .12em;
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(.65);
+    transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .custom-cursor.has-label .cursor-label {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1);
+  }
+}
+@media (pointer: coarse), (hover: none) {
+  .custom-cursor { display: none !important; }
+}
