@@ -331,7 +331,7 @@ function App() {
           {portraitAvailable && <img src="/manaal.jpg" alt="Manaal Syed, founder of FORMAE" onError={() => setPortraitAvailable(false)} />}
           <span className="portrait-caption">MANAAL SYED · FOUNDER</span>
         </div>
-        <div className="founder-copy"><p className="eyebrow">FOUNDER & CREATIVE LEAD</p><h2>Manaal<br /><em>Syed.</em></h2><p>FORMAE is an independent creative studio founded by Manaal Syed — built around curiosity, considered design and the belief that good ideas deserve to be seen.</p><a className="text-link" href="https://manaalsyed.vercel.app/" target="_blank" rel="noreferrer">EXPLORE MANAAL'S PORTFOLIO <b>↗</b></a></div>
+        <div className="founder-copy"><p className="eyebrow">FOUNDER & CREATIVE LEAD</p><h2>Manaal<br /><em>Syed.</em></h2><p>FORMAE is an independent creative studio founded by Manaal Syed — built around curiosity, considered design and the belief that good ideas deserve to be seen.</p><div className="founder-links"><a className="text-link" href="https://manaalsyed.vercel.app/" target="_blank" rel="noreferrer">PERSONAL PORTFOLIO <b>↗</b></a><a className="text-link" href="https://www.linkedin.com/in/manaal-syed2026/" target="_blank" rel="noreferrer">LINKEDIN <b>↗</b></a></div></div>
       </div>
       <div className="founder-foot"><span>FORMAE / FOUNDER-LED</span><span>UAE · WORKING EVERYWHERE</span></div>
     </section>
