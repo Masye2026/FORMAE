@@ -559,3 +559,39 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
   .founder-content { gap:40px; }
 }
 @media(prefers-reduced-motion:reduce) { .spiral-artwork,.spiral-ribbon,.spiral-copy { will-change:auto; } }
+
+
+/* Unified FORMAE palette across every project artwork. */
+.sovn-art {
+  color: #080808;
+  background:
+    radial-gradient(ellipse at 74% 24%, #4cccf3 0%, transparent 31%),
+    radial-gradient(ellipse at 24% 78%, #ff72c6 0%, transparent 34%),
+    radial-gradient(ellipse at 52% 46%, #a78bfa 0%, transparent 55%),
+    linear-gradient(135deg, #fffefa 0%, #f4e9fb 52%, #e7f8ff 100%);
+}
+.sovn-moon {
+  background:
+    radial-gradient(circle at 30% 24%, #fffefa 0 5%, #fff 12%, #ffb5df 34%, #a78bfa 62%, #4cccf3 100%);
+  box-shadow: inset -24px -28px 42px #6c4f9a35, inset 12px 12px 28px #ffffffc9, 0 30px 90px #8d65bb55;
+}
+.sovn-moon:after { background: #f5eafa; opacity: .82; }
+.sovn-orbit { border-color: #08080855; box-shadow: 0 0 0 22px #a78bfa20, 0 0 0 46px #4cccf31c; }
+.sovn-word { color: #080808; text-shadow: 0 8px 30px #fff9; }
+.sovn-art>i { color: #29202f; }
+.sovn-art>small { color: #29202f; }
+.sovn-luna { color: #ff4eaf; text-shadow: 0 0 28px #ff72c699; }
+.morph-art {
+  background:
+    radial-gradient(ellipse at 52% 46%, #fffefa 0%, #ffb8df 28%, #a78bfa 60%, transparent 76%),
+    linear-gradient(135deg, #fffefa, #dff7ff);
+}
+.index-art {
+  background:
+    radial-gradient(ellipse at 78% 24%, #4cccf355, transparent 36%),
+    radial-gradient(ellipse at 18% 84%, #ff72c655, transparent 38%),
+    linear-gradient(135deg, #080808, #292039 60%, #11131d);
+}
+.work .project-art { border: 1px solid #ffffff24; }
+.work .project-caption>div>span { color: #ff9cdb; }
+.work .project-caption h3 { color: #fffefa; }
