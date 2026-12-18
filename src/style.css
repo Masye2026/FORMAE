@@ -363,3 +363,147 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
 @media (prefers-reduced-motion: reduce) {
   .project-art > *, .service-row b, .contact-link span { will-change: auto; transition: none !important; }
 }
+
+
+/* ART DIRECTION FROM PAGE THREE ONWARD.
+   The hero and the pink ticker (the first two screens) are intentionally untouched. */
+.manifesto {
+  background:
+    radial-gradient(ellipse at 82% 18%, #a78bfa24 0%, transparent 34%),
+    radial-gradient(ellipse at 12% 92%, #4cccf31a 0%, transparent 32%),
+    linear-gradient(135deg, #080808 0%, #17121d 55%, #080808 100%);
+}
+.manifesto-orbit {
+  border-color: #ff72c65c;
+  color: #ff72c62b;
+  box-shadow: 0 0 90px #a78bfa18, inset 0 0 55px #4cccf312;
+}
+.manifesto-orbit:before, .manifesto-orbit:after {
+  border-color: #4cccf355;
+}
+.kinetic-statement {
+  background:
+    radial-gradient(ellipse at 50% 50%, #a78bfa30, transparent 48%),
+    linear-gradient(115deg, #f9eafa 0%, #fffefa 48%, #e7f8ff 100%);
+  overflow: hidden;
+}
+.kinetic-orb {
+  color: #ff72c6;
+  text-shadow: 0 12px 45px #a78bfa66;
+  filter: drop-shadow(0 0 28px #4cccf355);
+}
+.about {
+  background:
+    radial-gradient(ellipse at 90% 14%, #4cccf31c, transparent 32%),
+    radial-gradient(ellipse at 8% 85%, #ff72c61a, transparent 34%),
+    #fffefa;
+}
+.about-note {
+  position: relative;
+  border-top: 1px solid #a78bfa55;
+  padding-top: 24px;
+}
+.about-note:after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 42px;
+  height: 3px;
+  background: linear-gradient(90deg, #ff72c6, #4cccf3);
+  transform-origin: left;
+  transition: width .5s cubic-bezier(.2,.8,.2,1);
+}
+.about-note:hover:after { width: 100%; }
+.about-values {
+  border-top: 1px solid #a78bfa44;
+  padding-top: 24px;
+}
+.about-values i { color: #e84ca8; }
+.work {
+  background:
+    radial-gradient(ellipse at 4% 20%, #ff72c61c, transparent 30%),
+    radial-gradient(ellipse at 95% 76%, #4cccf321, transparent 34%),
+    #f5f1f8;
+}
+.project-art {
+  isolation: isolate;
+  box-shadow: 0 24px 70px #28203a18;
+}
+.sovn-art {
+  background:
+    radial-gradient(circle at 50% 46%, #315e55 0%, #183c36 32%, transparent 66%),
+    linear-gradient(135deg, #0b211e, #173c36 52%, #071513);
+}
+.morph-art {
+  background:
+    radial-gradient(ellipse at 52% 46%, #f8d6f0 0%, #c6a5f4 44%, transparent 72%),
+    linear-gradient(135deg, #f1dff7, #b8dfff);
+}
+.index-art {
+  background:
+    radial-gradient(ellipse at 78% 24%, #4cccf355, transparent 36%),
+    radial-gradient(ellipse at 18% 84%, #a78bfa55, transparent 38%),
+    linear-gradient(135deg, #10111c, #20213a 60%, #0b0c12);
+}
+.project-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .38;
+  background: linear-gradient(125deg, transparent 25%, #ffffff35 48%, transparent 66%);
+  transform: translateX(-110%);
+  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+}
+.work-card:hover .project-art:after { transform: translateX(110%); }
+.project-caption {
+  border-color: #a78bfa55;
+}
+.services {
+  background:
+    radial-gradient(ellipse at 85% 12%, #ff72c626, transparent 34%),
+    radial-gradient(ellipse at 15% 90%, #4cccf326, transparent 36%),
+    linear-gradient(125deg, #f0eafa, #fff8f2 54%, #e7f8fb);
+}
+.service-row {
+  border-color: #8d77b955;
+  transition: padding .35s ease, background .35s ease;
+}
+.service-row:hover {
+  padding-left: 15px;
+  padding-right: 15px;
+  background: #ffffff70;
+}
+.founder {
+  background:
+    radial-gradient(ellipse at 12% 35%, #ff72c61b, transparent 36%),
+    radial-gradient(ellipse at 88% 80%, #4cccf326, transparent 36%),
+    #fffefa;
+}
+.founder-portrait {
+  background:
+    radial-gradient(ellipse at 50% 42%, #cdb8fa 0%, #f6dff1 48%, #dff5fb 100%);
+  box-shadow: 18px 18px 0 #a78bfa22;
+}
+.portrait-fallback { color: #4c365e; }
+.contact {
+  background:
+    radial-gradient(ellipse at 82% 24%, #4cccf344, transparent 34%),
+    radial-gradient(ellipse at 12% 82%, #ff72c644, transparent 36%),
+    linear-gradient(125deg, #6f5aa0 0%, #544b82 52%, #315f72 100%);
+}
+.contact-orbit {
+  border-color: #fff9;
+  box-shadow: 0 0 70px #ffffff24, inset 0 0 35px #ffffff18;
+}
+@keyframes studio-float {
+  0%, 100% { transform: translate3d(0,0,0) rotate(-3deg); }
+  50% { transform: translate3d(0,-15px,0) rotate(3deg); }
+}
+.manifesto-orbit, .contact-orbit { animation: studio-float 8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-orbit, .contact-orbit { animation: none; }
+  .project-art:after { transition: none; }
+}
