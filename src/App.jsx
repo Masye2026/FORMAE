@@ -368,6 +368,51 @@ function App() {
         scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: 1 }
       });
 
+      // Extra scroll choreography: let the artwork move in layers, not as flat cards.
+      gsap.utils.toArray(".work-card").forEach((card, index) => {
+        const art = card.querySelector(".project-art");
+        const caption = card.querySelector(".project-caption");
+        const layers = art?.querySelectorAll(":scope > *");
+        if (art) {
+          gsap.fromTo(art, { rotateY: index % 2 ? 7 : -7, transformPerspective: 1100 }, {
+            rotateY: 0, ease: "none",
+            scrollTrigger: { trigger: card, start: "top 88%", end: "top 25%", scrub: 1 }
+          });
+        }
+        if (layers?.length) {
+          gsap.fromTo(layers, { y: (i) => (i % 2 ? 48 : -34), rotate: (i) => (i % 2 ? 8 : -6) }, {
+            y: 0, rotate: 0, ease: "none", stagger: .025,
+            scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 1.25 }
+          });
+        }
+        if (caption) {
+          gsap.fromTo(caption, { x: index % 2 ? 55 : -55, opacity: .45 }, {
+            x: 0, opacity: 1, ease: "none",
+            scrollTrigger: { trigger: caption, start: "top 92%", end: "top 55%", scrub: .8 }
+          });
+        }
+      });
+
+      // Services arrive one by one with a little overshoot.
+      gsap.fromTo(".service-row", { y: 70, rotateX: -12, transformPerspective: 900, opacity: .2 }, {
+        y: 0, rotateX: 0, opacity: 1, ease: "power3.out", stagger: .12,
+        scrollTrigger: { trigger: ".service-list", start: "top 82%", end: "bottom 65%", scrub: .8 }
+      });
+      gsap.fromTo(".about-values span, .about-values i", { y: 22, opacity: 0, rotate: -8 }, {
+        y: 0, opacity: 1, rotate: 0, stagger: .08, ease: "power2.out",
+        scrollTrigger: { trigger: ".about-values", start: "top 88%", end: "top 55%", scrub: .7 }
+      });
+      gsap.fromTo(".founder-copy .eyebrow, .founder-copy h2, .founder-copy>p, .founder-links", {
+        y: 38, opacity: 0, rotateX: -5
+      }, {
+        y: 0, opacity: 1, rotateX: 0, stagger: .09, ease: "power2.out",
+        scrollTrigger: { trigger: ".founder-copy", start: "top 82%", end: "top 38%", scrub: .8 }
+      });
+      gsap.fromTo(".contact h2 em", { xPercent: -12, skewX: -8, opacity: .3 }, {
+        xPercent: 0, skewX: 0, opacity: 1, ease: "none",
+        scrollTrigger: { trigger: ".contact", start: "top 75%", end: "top 20%", scrub: 1 }
+      });
+
       // A quiet progress line makes the long editorial scroll feel intentional.
       gsap.to(".scroll-progress span", {
         scaleX: 1,
