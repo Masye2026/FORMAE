@@ -807,3 +807,23 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
   .liquid-colour { animation:none; }
   .liquid-surface,.liquid-edge { will-change:auto; }
 }
+
+/* Minimal liquid pass: one soft colour field, one headline, no extra ornaments. */
+.liquid-section { background:#f8f3fa; }
+.liquid-surface {
+  width:min(82vw,1100px); aspect-ratio:1.45;
+  border-radius:52% 48% 56% 44% / 50% 44% 56% 50%;
+  filter:blur(.2px);
+}
+.liquid-colour { inset:-24%; filter:blur(54px); mix-blend-mode:normal; }
+.liquid-pink { background:radial-gradient(ellipse at 34% 48%,#ff72c6 0%,#ff72c6cc 20%,transparent 62%); }
+.liquid-blue { background:radial-gradient(ellipse at 70% 55%,#4cccf3 0%,#4cccf3cc 22%,transparent 64%); }
+.liquid-lilac { background:radial-gradient(ellipse at 52% 45%,#a78bfa 0%,#a78bfacc 27%,transparent 68%); }
+.liquid-copy { text-shadow:none; }
+.liquid-copy h2 { color:#080808; font-size:clamp(100px,17vw,230px); line-height:.72; }
+.liquid-copy h2 em { color:#fffefa; }
+.liquid-edge,.liquid-topline,.liquid-bottom,.liquid-index,.liquid-gloss,.liquid-filter { display:none !important; }
+@media(max-width:700px) {
+  .liquid-surface { width:145vw; aspect-ratio:1.08; }
+  .liquid-copy h2 { font-size:27vw; }
+}
