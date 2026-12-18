@@ -213,6 +213,78 @@ function SculptureStage() {
   </div>;
 }
 
+function CustomCursor() {
+  const cursor = useRef(null);
+  const label = useRef(null);
+
+  useEffect(() => {
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!finePointer || !cursor.current) return;
+    const node = cursor.current;
+    const labelNode = label.current;
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    let tx = x;
+    let ty = y;
+    let frame = 0;
+    let visible = false;
+
+    const render = () => {
+      x += (tx - x) * .22;
+      y += (ty - y) * .22;
+      node.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      frame = requestAnimationFrame(render);
+    };
+    const move = (event) => {
+      tx = event.clientX;
+      ty = event.clientY;
+      if (!visible) {
+        visible = true;
+        node.classList.add("is-visible");
+      }
+    };
+    const over = (event) => {
+      const target = event.target.closest("a, button, [role='button'], .project-art, canvas, .service-row");
+      node.classList.toggle("is-active", Boolean(target));
+      if (labelNode) {
+        const hint = target?.getAttribute("data-cursor") ||
+          (target?.classList.contains("project-art") ? "EXPLORE" :
+          target?.tagName === "CANVAS" ? "DRAG" :
+          target?.classList.contains("service-row") ? "DISCOVER" :
+          target ? "OPEN" : "");
+        labelNode.textContent = hint;
+        node.classList.toggle("has-label", Boolean(hint));
+      }
+    };
+    const down = () => node.classList.add("is-down");
+    const up = () => node.classList.remove("is-down");
+    const leave = () => node.classList.remove("is-visible");
+    const enter = () => { if (visible) node.classList.add("is-visible"); };
+
+    window.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerover", over);
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    document.documentElement.addEventListener("pointerleave", leave);
+    document.documentElement.addEventListener("pointerenter", enter);
+    frame = requestAnimationFrame(render);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerover", over);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      document.documentElement.removeEventListener("pointerleave", leave);
+      document.documentElement.removeEventListener("pointerenter", enter);
+    };
+  }, []);
+
+  return <div className="custom-cursor" ref={cursor} aria-hidden="true">
+    <span className="cursor-core" />
+    <span className="cursor-label" ref={label} />
+  </div>;
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [portraitAvailable, setPortraitAvailable] = useState(true);
@@ -330,7 +402,7 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  return <main id="top">
+  return <main id="top">\n    <CustomCursor />
     <nav className="nav">
       <a className="wordmark" href="#top" onClick={closeMenu}>FORMAE<span>®</span></a>
       <button className={`menu-toggle ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>
