@@ -368,6 +368,33 @@ function App() {
         scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: 1 }
       });
 
+      // A quiet progress line makes the long editorial scroll feel intentional.
+      gsap.to(".scroll-progress span", {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: 0.15 }
+      });
+
+      // Magnetic navigation and action links — subtle, tactile movement on desktop.
+      if (window.matchMedia("(pointer: fine) and (hover: hover)").matches) {
+        gsap.utils.toArray(".nav a, .nav button, .contact-link, .text-link").forEach((element) => {
+          const move = (event) => {
+            const bounds = element.getBoundingClientRect();
+            const dx = event.clientX - (bounds.left + bounds.width / 2);
+            const dy = event.clientY - (bounds.top + bounds.height / 2);
+            gsap.to(element, { x: dx * 0.12, y: dy * 0.16, duration: 0.35, ease: "power3.out", overwrite: true });
+          };
+          const reset = () => gsap.to(element, { x: 0, y: 0, duration: 0.65, ease: "elastic.out(1, 0.45)", overwrite: true });
+          element.addEventListener("pointermove", move);
+          element.addEventListener("pointerleave", reset);
+          element._formaeMagneticCleanup = () => {
+            element.removeEventListener("pointermove", move);
+            element.removeEventListener("pointerleave", reset);
+            gsap.set(element, { clearProps: "transform" });
+          };
+        });
+      }
+
       // Deeper editorial scroll choreography
       gsap.utils.toArray(".project-art").forEach((element, index) => {
         gsap.fromTo(element,
@@ -397,12 +424,12 @@ function App() {
         scrollTrigger: { trigger: ".contact", start: "top bottom", end: "top top", scrub: 1 }
       });
     });
-    return () => ctx.revert();
+    return () => {\n      gsap.utils.toArray(".nav a, .nav button, .contact-link, .text-link").forEach((element) => element._formaeMagneticCleanup?.());\n      ctx.revert();\n    };
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
-  return <main id="top">\n    <CustomCursor />
+  return <main id="top">\n    <div className="scroll-progress" aria-hidden="true"><span /></div>\n    <CustomCursor />
     <nav className="nav">
       <a className="wordmark" href="#top" onClick={closeMenu}>FORMAE<span>®</span></a>
       <button className={`menu-toggle ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>
