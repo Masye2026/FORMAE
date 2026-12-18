@@ -918,3 +918,64 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
   .manifesto-copy { padding:22px; }
 }
 @media(prefers-reduced-motion:reduce) { .liquid-colour { animation:none; } }
+
+
+/* A cursor-following pool of glass over the entire site, including the hero. */
+.water-filter-defs { position:fixed; width:0; height:0; pointer-events:none; }
+.water-lens {
+  position:fixed; z-index:9998; left:0; top:0; width:clamp(190px,20vw,310px); aspect-ratio:1;
+  border-radius:48% 52% 58% 42% / 46% 42% 58% 54%; pointer-events:none;
+  opacity:0; transition:opacity .22s ease; will-change:transform; overflow:hidden;
+  border:1px solid rgba(255,255,255,.78);
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.025) 45%,rgba(180,220,255,.14));
+  -webkit-backdrop-filter:url(#forma-water-lens) blur(6px) saturate(1.7) contrast(1.1);
+  backdrop-filter:url(#forma-water-lens) blur(6px) saturate(1.7) contrast(1.1);
+  box-shadow:inset 0 2px 5px #ffffffb0,inset 0 -12px 28px #8ba6c52b,0 12px 45px #08080824,0 0 0 1px #ffffff40;
+}
+.water-lens-visible { opacity:1; }
+.water-lens span {
+  position:absolute; inset:1px; border-radius:inherit;
+  background:radial-gradient(ellipse at 27% 20%,#ffffffb8,transparent 24%),radial-gradient(ellipse at 74% 78%,#c9efff50,transparent 38%),linear-gradient(125deg,#ffffff35,transparent 35%,#ffffff18 72%,#ffffff65);
+  mix-blend-mode:screen;
+}
+.water-lens i { position:absolute; width:34%; height:9%; top:9%; left:13%; border-radius:50%; background:#fff9; filter:blur(8px); transform:rotate(-28deg); }
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { .water-lens { display:none; } }
+
+/* Cleaner editorial screens after the opening. The hero and ticker are unchanged. */
+.glass-screen::before { display:none; }
+.manifesto, .about, .work, .services, .founder, .contact { background-image:none; }
+.manifesto { background:#111; }
+.manifesto-orbit,.contact-orbit,.founder:before { display:none; }
+.manifesto-copy { padding:0; border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none; }
+.about { background:#f4f0e8; }
+.about-body { gap:4vw; margin-top:72px; }
+.about-note { padding:16px 0 0; border:0; border-top:1px solid #10101055; border-radius:0; background:none; box-shadow:none; backdrop-filter:none; }
+.about-note h3 { margin:26px 0 14px; }
+.about-note:hover h3 { transform:none; }
+.about-values { margin-top:65px; }
+.work { background:#111; }
+.project-art { border:0; box-shadow:none; }
+.project-art::before,.project-art::after { opacity:0; }
+.work-card { margin-bottom:78px; }
+.project-caption { display:grid; grid-template-columns:1fr 1fr; gap:5vw; padding-top:22px; border-top:1px solid #ffffff35; }
+.services { background:#e8e4dc; }
+.services:after { display:none; }
+.service-row { padding:22px 0; border:0; border-top:1px solid #25272040; border-radius:0; background:none; box-shadow:none; backdrop-filter:none; }
+.service-row:last-child { border-bottom:1px solid #25272040; }
+.service-row:hover { padding-left:0; background:none; }
+.service-row:before { display:none; }
+.service-row:hover h3 { transform:none; }
+.founder { background:#f4f0e8; color:#101010; }
+.founder-portrait { box-shadow:none; border:0; border-radius:0; }
+.founder-portrait:after { display:none; }
+.contact { background:#111; border-radius:0 !important; }
+.contact-link { border:0; border-bottom:1px solid #ff72c6; border-radius:0; padding:0 0 13px; background:none; box-shadow:none; backdrop-filter:none; }
+@media(max-width:700px) {
+  .water-lens { width:170px; }
+  .about-body { grid-template-columns:1fr; gap:34px; margin-top:48px; }
+  .about-note h3 { margin-top:18px; }
+  .project-caption { grid-template-columns:1fr; gap:12px; }
+  .service-row { grid-template-columns:28px 1fr 18px; }
+  .service-row p { grid-column:2; }
+  .service-row b { grid-column:3; grid-row:1; }
+}
