@@ -275,6 +275,14 @@ function App() {
         rotation: 360, ease: "none",
         scrollTrigger: { trigger: ".work", start: "top bottom", end: "bottom top", scrub: 1.4 }
       });
+      gsap.to(".sovn-moon, .sovn-luna", {
+        y: -65, rotation: 18, ease: "none",
+        scrollTrigger: { trigger: ".sovn-art", start: "top bottom", end: "bottom top", scrub: 1.3 }
+      });
+      gsap.to(".index-number", {
+        y: 45, rotation: -8, ease: "none",
+        scrollTrigger: { trigger: ".index-art", start: "top bottom", end: "bottom top", scrub: 1.2 }
+      });
       gsap.to(".morph-body", {
         y: -24, rotation: 18, scale: 1.13, ease: "none",
         scrollTrigger: { trigger: ".morph-art", start: "top bottom", end: "bottom top", scrub: 1 }
