@@ -582,7 +582,7 @@ function App() {
     <section className="manifesto section-pad" id="studio">
       <div className="manifesto-orbit"><span>F</span></div>
       <div className="manifesto-head reveal"><p className="section-label">01 / THE STUDIO</p><h2>Not here<br /><em>to blend</em><br />in.</h2></div>
-      <div className="manifesto-copy reveal"><p>We turn the interesting bit into the whole point. A sharper identity, a campaign with a pulse, a digital experience people actually remember. No copy-paste solutions. No designing just to fill space.</p><span>LESS TEMPLATE. MORE YOU.</span></div>
+      <div className="manifesto-copy reveal"><p>FORMAE is an independent creative studio making brands, campaigns and digital experiences. We help businesses find a clear point of view, then turn it into identity systems, social content and websites people remember.</p><span>BRAND IDENTITY · CAMPAIGNS · DIGITAL</span></div>
     </section>
 
 
@@ -628,11 +628,11 @@ function App() {
       <div className="about-heading reveal">
         <p className="section-label">02 / A LITTLE MORE ABOUT US</p>
         <h2>Good ideas.<br /><em>Strong character.</em></h2>
-        <p className="about-lede">We make brands easier to recognise, harder to confuse and much more interesting to spend time with.</p>
+        <p className="about-lede">We work with businesses and founders to shape how they look, sound and show up — from the first impression to the full digital experience.</p>
       </div>
       <div className="about-body">
         <div className="about-note reveal"><span className="about-index">01 — WHAT WE ARE</span><h3>Not another lookalike brand.</h3><p>We find the detail that makes a business itself, then build the visual language around it — from the first sketch to the final screen.</p></div>
-        <div className="about-note reveal"><span className="about-index">02 — WHO WE WORK WITH</span><h3>For the ones making moves.</h3><p>New businesses, growing teams and people with a good idea they cannot stop thinking about. Big or small, the brief starts with what makes you different.</p></div>
+        <div className="about-note reveal"><span className="about-index">02 — WHO WE WORK WITH</span><h3>For the ones making moves.</h3><p>We partner with start-ups, small businesses and growing teams that need a stronger identity, clearer communication or a more distinctive online presence.</p></div>
         <div className="about-note reveal"><span className="about-index">03 — HOW WE THINK</span><h3>A reason behind every choice.</h3><p>We ask what needs to be said, what can be left out and what deserves to be impossible to ignore. Then we make every choice earn its place.</p></div>
       </div>
       <div className="about-values"><span>CURIOUS BY NATURE</span><i>✳</i><span>THOUGHTFUL BY DESIGN</span><i>✳</i><span>OPEN TO THE UNEXPECTED</span></div>
@@ -643,15 +643,15 @@ function App() {
 
       <article className="work-card reveal">
         <div className="project-art sovn-art"><div className="sovn-moon"></div><div className="sovn-orbit"></div><span className="sovn-word">SØVN<span>SLEEP</span></span><i>UNDERSTAND · IMPROVE · REST</i><small>01 / DIGITAL PRODUCT</small><b className="sovn-luna">✳</b></div>
-        <div className="project-caption"><div><span>INDEPENDENT PROJECT · SLEEP TECHNOLOGY</span><h3>Rest, reimagined.</h3></div><p>A sleep-tech concept exploring tracking, personal insights and Luna — a conversational companion designed to make sleep feel easier to understand.</p></div>
+        <div className="project-caption"><div><span>INDEPENDENT PROJECT · SLEEP TECHNOLOGY</span><h3>Rest, reimagined.</h3></div><p>A sleep-technology concept exploring sleep tracking, personal insights and Luna, a conversational companion. An independent product exploration — not a client commission.</p></div>
       </article>
       <article className="work-card reveal">
         <div className="project-art morph-art"><div className="morph-shadow"></div><div className="morph-body"><i></i><i></i></div><span className="morph-word">MORPH</span><small>02 / INTERACTIVE 3D PROTOTYPE</small><b>TOUCH · SHAPE · PLAY</b></div>
-        <div className="project-caption"><div><span>EXPERIMENTAL INTERACTION · 3D</span><h3>A little form<br />of its own.</h3></div><p>A browser-based 3D companion experiment with a soft, mouldable character, expressive movement and tactile interaction.</p></div>
+        <div className="project-caption"><div><span>EXPERIMENTAL INTERACTION · 3D</span><h3>A little form<br />of its own.</h3></div><p>An early browser-based 3D companion prototype exploring a mouldable character, expressive movement and tactile interaction.</p></div>
       </article>
       <article className="work-card reveal">
         <div className="project-art index-art"><div className="index-orbit"></div><span className="index-number">3</span><span className="index-name">IND3X</span><small>03 / VISUAL IDENTITY STUDY</small><b>FORM / FUNCTION / FUTURE</b></div>
-        <div className="project-caption"><div><span>IDENTITY EXPLORATION · TECHNOLOGY</span><h3>Designed to<br />stand apart.</h3></div><p>A visual direction exploring precision, geometric typography and a confident technology-led identity system.</p></div>
+        <div className="project-caption"><div><span>IDENTITY EXPLORATION · TECHNOLOGY</span><h3>Designed to<br />stand apart.</h3></div><p>An exploratory identity study built around precision, geometric typography and a technology-led visual language.</p></div>
       </article>
       <p className="work-note">INDEPENDENT PROJECTS · CONCEPTS · PROTOTYPES</p>
     </section>
