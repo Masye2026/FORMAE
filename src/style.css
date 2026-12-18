@@ -688,3 +688,36 @@ body, p, .about-note h3, .service-row h3, .founder-copy>p {
   .universe-section { background: radial-gradient(circle at 70% 40%,#4cccf355,transparent 40%),linear-gradient(135deg,#080808,#21172e); }
   .universe-end { opacity: 1; }
 }
+
+/* FORMAE astronaut sequence — immersive second act; opening two screens remain untouched. */
+.universe-section {
+  background: radial-gradient(ellipse at 70% 44%, #242044 0%, #11101c 35%, #080808 76%), #080808;
+}
+.universe-section:before {
+  width:58vw;height:58vw;left:auto;right:2vw;top:8%;
+  background:radial-gradient(circle,#a78bfa36 0%,#4cccf322 34%,transparent 68%);
+  filter:blur(12px);
+}
+.universe-section:after {
+  width:48vw;height:48vw;right:auto;left:-18vw;bottom:-24%;
+  background:radial-gradient(circle,#ff72c62c,transparent 68%);
+}
+.universe-canvas { z-index:1; }
+.universe-copy { left:8vw;top:49%;max-width:46vw;mix-blend-mode:normal; }
+.universe-copy h2 { font-size:clamp(66px,9vw,132px);text-shadow:0 8px 55px #080808aa; }
+.universe-copy>p { color:#ffe46b; }
+.universe-copy h2 em { color:#ff72c6; }
+.astronaut-caption {
+  position:absolute;z-index:4;right:7vw;bottom:12%;
+  display:grid;grid-template-columns:auto auto;align-items:center;
+  column-gap:13px;row-gap:5px;text-align:right;
+  color:#fffefa;font:8px var(--utility-face);letter-spacing:.17em;
+  pointer-events:none;text-shadow:0 2px 16px #080808;
+}
+.astronaut-caption b { grid-column:2;grid-row:1/3;font:italic 42px var(--editorial-face);color:#4cccf3; }
+.astronaut-caption i { grid-column:1;font-style:normal;color:#ff72c6;font-size:7px; }
+@media(max-width:700px) {
+  .universe-copy { left:7vw;top:32%;max-width:85vw; }
+  .universe-copy h2 { font-size:16vw; }
+  .astronaut-caption { right:7vw;bottom:12%; }
+}
