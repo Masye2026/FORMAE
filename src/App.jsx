@@ -225,6 +225,246 @@ function SculptureStage() {
   </div>;
 }
 
+function UniverseStage() {
+  const mount = useRef(null);
+
+  useEffect(() => {
+    const host = mount.current;
+    if (!host) return;
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+    } catch {
+      host.classList.add("universe-fallback");
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.setClearColor(0x080808, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    host.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x09080e, .018);
+    const camera = new THREE.PerspectiveCamera(54, 1, .1, 180);
+    camera.position.set(0, 0, 15);
+    const world = new THREE.Group();
+    scene.add(world);
+
+    scene.add(new THREE.HemisphereLight(0xfff7ff, 0x21152e, 2.1));
+    const key = new THREE.PointLight(0xff72c6, 95, 42);
+    key.position.set(-7, 5, 8);
+    scene.add(key);
+    const blue = new THREE.PointLight(0x4cccf3, 110, 48);
+    blue.position.set(7, -3, -14);
+    scene.add(blue);
+    const lavender = new THREE.PointLight(0xa78bfa, 85, 50);
+    lavender.position.set(0, 8, -34);
+    scene.add(lavender);
+
+    const physical = (color, metalness = .38, roughness = .18) =>
+      new THREE.MeshPhysicalMaterial({ color, metalness, roughness, clearcoat: 1, clearcoatRoughness: .12 });
+    const pink = physical("#ff72c6", .42, .14);
+    const blueMat = physical("#4cccf3", .48, .16);
+    const lavenderMat = physical("#a78bfa", .58, .12);
+    const yellow = physical("#ffe46b", .28, .2);
+    const pearl = physical("#fffefa", .22, .16);
+    const objects = [];
+    const add = (geometry, material, position, scale, spin = .003) => {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.position.set(...position);
+      mesh.scale.setScalar(scale);
+      mesh.userData.home = mesh.position.clone();
+      mesh.userData.spin = spin;
+      world.add(mesh);
+      objects.push(mesh);
+      return mesh;
+    };
+
+    // A field of sculptural forms arranged around a deep, walk-through axis.
+    const heroKnot = add(new THREE.TorusKnotGeometry(1.18, .28, 220, 32, 2, 5), pink, [-3.1, 1.1, -2], 1.05, .004);
+    heroKnot.rotation.set(.4, .2, .3);
+    const heroRing = add(new THREE.TorusGeometry(1.55, .19, 42, 140), blueMat, [3.05, -1.05, -9], 1.05, -.003);
+    heroRing.rotation.set(1.1, .25, -.4);
+    const heroBlobGeo = new THREE.IcosahedronGeometry(1.35, 5);
+    const pos = heroBlobGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const v = new THREE.Vector3().fromBufferAttribute(pos, i);
+      const wave = 1 + .12 * Math.sin(v.x * 3.8 + v.z * 2.2) * Math.cos(v.y * 4.1);
+      v.multiplyScalar(wave);
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    heroBlobGeo.computeVertexNormals();
+    add(heroBlobGeo, lavenderMat, [-2.5, -2.5, -17], 1.05, .0025);
+    const softCube = add(new THREE.BoxGeometry(1.8, 1.8, 1.8, 8, 8, 8), yellow, [2.8, 2.3, -24], .86, .003);
+    softCube.rotation.set(.4, .3, .2);
+    const pearlSphere = add(new THREE.SphereGeometry(1.2, 64, 48), pearl, [-.3, 2.9, -31], .8, -.002);
+
+    for (let i = 0; i < 34; i++) {
+      const angle = i * 2.399;
+      const z = -3 - i * 1.72;
+      const radius = 4.2 + (i % 4) * .72;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius * .72;
+      const geometry = i % 3 === 0
+        ? new THREE.TorusGeometry(.42 + (i % 4) * .08, .09, 16, 48)
+        : i % 3 === 1
+          ? new THREE.OctahedronGeometry(.48 + (i % 5) * .06, 1)
+          : new THREE.IcosahedronGeometry(.42 + (i % 3) * .1, 2);
+      const mat = [pink, blueMat, lavenderMat, yellow, pearl][i % 5];
+      const item = add(geometry, mat, [x, y, z], 1, (i % 2 ? 1 : -1) * .004);
+      item.userData.small = true;
+    }
+
+    const rails = new THREE.Group();
+    for (let i = 0; i < 3; i++) {
+      const curve = new THREE.CatmullRomCurve3(Array.from({ length: 100 }, (_, j) => {
+        const t = j / 99;
+        const a = t * Math.PI * 10 + i * Math.PI * 2 / 3;
+        const r = 5.4 + t * 1.5;
+        return new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, -t * 62);
+      }));
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 360, .035 + i * .012, 8, false), [pink, blueMat, lavenderMat][i]);
+      rails.add(tube);
+    }
+    world.add(rails);
+
+    const starsGeo = new THREE.BufferGeometry();
+    const starPositions = new Float32Array(1500 * 3);
+    for (let i = 0; i < 1500; i++) {
+      starPositions[i * 3] = (Math.random() - .5) * 46;
+      starPositions[i * 3 + 1] = (Math.random() - .5) * 34;
+      starPositions[i * 3 + 2] = -Math.random() * 82 + 8;
+    }
+    starsGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    const stars = new THREE.Points(starsGeo, new THREE.PointsMaterial({ color: 0xfffefa, size: .035, transparent: true, opacity: .7 }));
+    world.add(stars);
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    const hit = new THREE.Vector3();
+    const offset = new THREE.Vector3();
+    let selected = null;
+    let pointerId = null;
+    const setPointer = (event) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    };
+    const down = (event) => {
+      setPointer(event);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(objects.filter(o => !o.userData.small), false);
+      if (!hits.length) return;
+      selected = hits[0].object;
+      pointerId = event.pointerId;
+      renderer.domElement.setPointerCapture(pointerId);
+      dragPlane.constant = -selected.position.z;
+      raycaster.ray.intersectPlane(dragPlane, hit);
+      offset.copy(selected.position).sub(hit);
+      host.classList.add("is-dragging");
+    };
+    const move = (event) => {
+      setPointer(event);
+      if (selected && pointerId === event.pointerId) {
+        raycaster.setFromCamera(pointer, camera);
+        if (raycaster.ray.intersectPlane(dragPlane, hit)) {
+          selected.userData.target = new THREE.Vector3(
+            THREE.MathUtils.clamp(hit.x + offset.x, -7, 7),
+            THREE.MathUtils.clamp(hit.y + offset.y, -5, 5),
+            selected.userData.home.z
+          );
+        }
+      }
+    };
+    const up = () => {
+      if (selected) selected.userData.target = selected.userData.home.clone();
+      selected = null;
+      pointerId = null;
+      host.classList.remove("is-dragging");
+    };
+    renderer.domElement.addEventListener("pointerdown", down);
+    renderer.domElement.addEventListener("pointermove", move);
+    renderer.domElement.addEventListener("pointerup", up);
+    renderer.domElement.addEventListener("pointercancel", up);
+
+    const clock = new THREE.Clock();
+    let frame = 0;
+    const animate = () => {
+      frame = requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      objects.forEach((mesh, i) => {
+        const home = mesh.userData.home;
+        const target = mesh.userData.target || home;
+        mesh.position.lerp(target, .075);
+        mesh.rotation.x += mesh.userData.spin;
+        mesh.rotation.y += mesh.userData.spin * 1.3;
+        if (mesh.userData.small) mesh.position.y += Math.sin(t * .8 + i) * .0015;
+      });
+      rails.rotation.z = Math.sin(t * .18) * .035;
+      stars.rotation.z = t * .002;
+      camera.position.x += (pointer.x * .55 - camera.position.x) * .018;
+      camera.position.y += (pointer.y * .34 - camera.position.y) * .018;
+      camera.lookAt(0, 0, camera.position.z - 12);
+      renderer.render(scene, camera);
+    };
+
+    const resize = () => {
+      const width = Math.max(host.clientWidth, 1);
+      const height = Math.max(host.clientHeight, 1);
+      camera.aspect = width / height;
+      camera.fov = width < 700 ? 64 : 54;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(host);
+    resize();
+    animate();
+
+    const travel = gsap.timeline({
+      scrollTrigger: {
+        trigger: host.closest(".universe-section"),
+        start: "top top",
+        end: "+=230%",
+        scrub: 1.15,
+        pin: true,
+        anticipatePin: 1
+      }
+    });
+    travel.to(camera.position, { z: -31, ease: "none" }, 0);
+    travel.to(world.rotation, { z: Math.PI * 1.7, y: Math.PI * 1.15, ease: "none" }, 0);
+    travel.to(world.position, { y: -1.4, ease: "none" }, 0);
+    travel.to(".universe-copy", { yPercent: -115, opacity: 0, ease: "none" }, .08);
+    travel.fromTo(".universe-end", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1.15, ease: "none" }, .68);
+
+    return () => {
+      travel.scrollTrigger?.kill();
+      travel.kill();
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      renderer.domElement.removeEventListener("pointerdown", down);
+      renderer.domElement.removeEventListener("pointermove", move);
+      renderer.domElement.removeEventListener("pointerup", up);
+      renderer.domElement.removeEventListener("pointercancel", up);
+      scene.traverse((item) => {
+        if (item.geometry) item.geometry.dispose();
+        if (item.material) {
+          if (Array.isArray(item.material)) item.material.forEach(m => m.dispose());
+          else item.material.dispose();
+        }
+      });
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  }, []);
+
+  return <div className="universe-canvas" ref={mount} aria-label="Interactive 3D FORMAE world. Drag the large sculptures." role="img" />;
+}
+
 function CustomCursor() {
   const cursor = useRef(null);
   const label = useRef(null);
@@ -578,6 +818,17 @@ function App() {
     </section>
 
     <section className="flow-strip" aria-label="FORMAE creative studio"><div className="flow-track"><span>MAKE IT MATTER ✳</span><span>THINK IN COLOUR ✳</span><span>BREAK THE GRID ✳</span><span>MAKE IT MATTER ✳</span><span>THINK IN COLOUR ✳</span><span>BREAK THE GRID ✳</span></div></section>
+    <section className="universe-section" id="experience" aria-label="Explore the FORMAE creative universe">
+      <div className="universe-topline"><span>01 / ENTER THE FORMAE UNIVERSE</span><span>MOVE · DRAG · SCROLL</span></div>
+      <UniverseStage />
+      <div className="universe-copy">
+        <p>NOT A TEMPLATE. NOT A STRAIGHT LINE.</p>
+        <h2>Ideas have<br /><em>dimensions.</em></h2>
+        <span>DRAG THE FORMS. SCROLL TO MOVE THROUGH THE WORLD.</span>
+      </div>
+      <div className="universe-end"><span>THINK BEYOND THE FRAME</span><b>✳</b><span>THEN MAKE IT REAL.</span></div>
+      <div className="universe-bottom"><span>FORMAE™ / CREATIVE STUDIO</span><span>KEEP EXPLORING ↓</span></div>
+    </section>
 
     <section className="manifesto section-pad" id="studio">
       <div className="manifesto-orbit"><span>F</span></div>
