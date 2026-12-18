@@ -153,3 +153,59 @@ body{background:#080808}.nav{background:#080808;color:#fff;border-bottom:1px sol
 .project-caption>div>span{color:#8b55a7}
 @media(max-width:700px){.sovn-moon{width:58vw;height:58vw;right:8%;top:18%}.sovn-word{font-size:12vw}.morph-body{width:58vw;height:58vw}.index-number{font-size:74vw}.index-name{font-size:12vw}.sovn-art>small,.morph-art>small,.index-art>small{top:18px;left:16px;font-size:7px}.sovn-art>i,.morph-art>b,.index-art>b{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.sovn-moon,.morph-body,.sovn-luna{animation:none!important}}
+
+
+/* FORMAE / art direction pass — expressive type and scroll-led depth */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --display-face: 'Archivo Black', 'Arial Black', sans-serif;
+  --editorial-face: 'Instrument Serif', Georgia, serif;
+  --utility-face: 'DM Mono', monospace;
+}
+.hero-copy h1,
+.kinetic-line,
+.flow-track,
+.sovn-word,
+.morph-word,
+.index-number,
+.services h2,
+.project-caption h3 {
+  font-family: var(--display-face) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.085em;
+}
+.manifesto h2 em,
+.about-heading h2 em,
+.founder-copy h2 em,
+.contact h2 em {
+  font-family: var(--editorial-face) !important;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.045em;
+}
+body, p, .about-note h3, .service-row h3, .founder-copy>p {
+  font-family: 'Manrope', sans-serif;
+}
+.section-label, .hero-topline, .hero-bottom, .project-art small,
+.project-art i, .project-caption>div>span, .about-index, .about-values {
+  font-family: var(--utility-face) !important;
+  letter-spacing: .14em;
+}
+.project-art {
+  overflow: hidden;
+  will-change: transform, clip-path;
+  transform-origin: 50% 50%;
+}
+.work-card { transform-style: preserve-3d; }
+.project-caption h3 { transition: letter-spacing .5s cubic-bezier(.2,.8,.2,1); }
+.work-card:hover .project-caption h3 { letter-spacing: -.045em; }
+.manifesto, .about, .work, .services, .founder, .contact { isolation: isolate; }
+.about-note { transform-style: preserve-3d; }
+.about-note:hover h3 { transform: translateZ(18px); }
+.about-note h3 { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.contact { will-change: border-radius; }
+@media (max-width:700px) {
+  .hero-copy h1 { letter-spacing: -.105em !important; }
+  .kinetic-line { letter-spacing: -.095em !important; }
+}
