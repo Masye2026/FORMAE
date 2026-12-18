@@ -325,6 +325,38 @@ function CustomCursor() {
   </div>;
 }
 
+
+function WaterLens() {
+  const lens = useRef(null);
+  useEffect(() => {
+    const node = lens.current;
+    if (!node || !window.matchMedia("(pointer: fine)").matches) return;
+    let frame = 0, x = -500, y = -500, tx = x, ty = y;
+    const move = (e) => { tx = e.clientX; ty = e.clientY; node.classList.add("water-lens-visible"); };
+    const leave = () => node.classList.remove("water-lens-visible");
+    const draw = () => {
+      x += (tx - x) * .18; y += (ty - y) * .18;
+      node.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+      frame = requestAnimationFrame(draw);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+    frame = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("pointermove", move); document.documentElement.removeEventListener("pointerleave", leave); };
+  }, []);
+  return <>
+    <svg className="water-filter-defs" aria-hidden="true">
+      <filter id="forma-water-lens" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency=".012 .018" numOctaves="2" seed="8" result="waterNoise">
+          <animate attributeName="baseFrequency" dur="9s" values=".012 .018;.018 .012;.012 .018" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="waterNoise" scale="13" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <div className="water-lens" ref={lens} aria-hidden="true"><span /><i /></div>
+  </>;
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [portraitAvailable, setPortraitAvailable] = useState(true);
@@ -519,6 +551,7 @@ function App() {
   return <main id="top">
     <div className="scroll-progress" aria-hidden="true"><span /></div>
     <CustomCursor />
+    <WaterLens />
     <nav className="nav">
       <a className="wordmark" href="#top" onClick={closeMenu}>FORMAE<span>™</span></a>
       <button className={`menu-toggle ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>
