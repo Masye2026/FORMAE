@@ -12,7 +12,7 @@ const services = [
   ["04", "Digital presence", "Websites and digital experiences with personality."]
 ];
 
-function SculptureStage() {
+function SculptureStage({ theme }) {
   const mount = useRef(null);
   const [ready, setReady] = useState(false);
 
@@ -48,6 +48,8 @@ function SculptureStage() {
     rim.position.set(-4, 1, -2);
     scene.add(rim);
 
+    const palettes = { formae:["#42c9f4","#ff55b7","#a58bff","#ffe36a","#ff8fd1"], nature:["#8eae78","#c1a66b","#426b50","#d7d9a0","#6e8d62"], coffee:["#b87945","#e0c49a","#75452f","#d6a66f","#563526"], minimal:["#d8d1c3","#a8a39a","#777b78","#eeebe4","#b8b3a8"] };
+    const palette = palettes[theme] || palettes.formae;
     const material = (color, metalness = .2, roughness = .25) =>
       new THREE.MeshPhysicalMaterial({ color, metalness, roughness, clearcoat: .9, clearcoatRoughness: .16 });
     const objects = [];
@@ -73,16 +75,16 @@ function SculptureStage() {
     }
     blobGeo.computeVertexNormals();
 
-    const blob = add(blobGeo, material("#42c9f4", .42, .13), [-3.05, .65, .1], 1.08, "stone form");
+    const blob = add(blobGeo, material(palette[0], .42, .13), [-3.05, .65, .1], 1.08, "stone form");
     blob.rotation.set(.3, .2, -.2);
 
-    const knot = add(new THREE.TorusKnotGeometry(.78, .22, 180, 28, 2, 3), material("#ff55b7", .58, .12), [3.0, .55, -.2], .94, "twisted ribbon");
+    const knot = add(new THREE.TorusKnotGeometry(.78, .22, 180, 28, 2, 3), material(palette[1], .58, .12), [3.0, .55, -.2], .94, "twisted ribbon");
     knot.rotation.set(.65, .1, .15);
 
-    const ring = add(new THREE.TorusGeometry(.86, .2, 40, 120), material("#a58bff", .78, .1), [-1.45, -1.85, .3], .82, "metal loop");
+    const ring = add(new THREE.TorusGeometry(.86, .2, 40, 120), material(palette[2], .78, .1), [-1.45, -1.85, .3], .82, "metal loop");
     ring.rotation.set(1.1, .35, -.35);
 
-    const pebble = add(new THREE.SphereGeometry(.72, 64, 48), material("#ffe36a", .35, .16), [1.45, 1.95, -.7], .48, "floating pebble");
+    const pebble = add(new THREE.SphereGeometry(.72, 64, 48), material(palette[3], .35, .16), [1.45, 1.95, -.7], .48, "floating pebble");
     pebble.scale.set(.48, .68, .42);
 
     const cubeGeo = new THREE.BoxGeometry(1.25, 1.25, 1.25, 8, 8, 8);
@@ -95,7 +97,7 @@ function SculptureStage() {
       cp.setXYZ(i, v.x, v.y, v.z);
     }
     cubeGeo.computeVertexNormals();
-    const cube = add(cubeGeo, material("#ff8fd1", .3, .17), [3.65, -1.55, .2], .56, "soft cube");
+    const cube = add(cubeGeo, material(palette[4], .3, .17), [3.65, -1.55, .2], .56, "soft cube");
     cube.rotation.set(.4, .5, .25);
 
     const raycaster = new THREE.Raycaster();
@@ -288,6 +290,8 @@ function CustomCursor() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [form, setForm] = useState(null);
+  const chooseForm = (next) => { setForm(next); document.documentElement.dataset.form = next; window.scrollTo({ top: 0, behavior: "instant" }); };
   const [portraitAvailable, setPortraitAvailable] = useState(true);
 
   useEffect(() => {
@@ -426,7 +430,18 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  return <main id="top">
+  return <main id="top" data-form={form || "formae"}>
+    {!form && <section className="form-chooser" aria-label="Choose your form">
+      <div className="chooser-top"><span>FORMAE™ / CREATIVE WORLDS</span><span>01 — 04</span></div>
+      <div className="chooser-intro"><p>AN INDEPENDENT CREATIVE STUDIO</p><h1>Choose your <em>form.</em></h1><span>Four expressions. One creative studio.</span></div>
+      <div className="form-options">
+        <button className="form-option option-formae" onClick={() => chooseForm("formae")}><i className="form-object object-formae"></i><small>01 / THE ORIGINAL</small><strong>FORMAE</strong><span>Expressive · Glossy · Unexpected</span></button>
+        <button className="form-option option-nature" onClick={() => chooseForm("nature")}><i className="form-object object-nature"></i><small>02 / THE ORGANIC</small><strong>NATURE</strong><span>Organic · Alive · Grounded</span></button>
+        <button className="form-option option-coffee" onClick={() => chooseForm("coffee")}><i className="form-object object-coffee"></i><small>03 / THE WARM</small><strong>COFFEE</strong><span>Warm · Rich · Inviting</span></button>
+        <button className="form-option option-minimal" onClick={() => chooseForm("minimal")}><i className="form-object object-minimal"></i><small>04 / THE QUIET</small><strong>MINIMAL</strong><span>Quiet · Architectural · Refined</span></button>
+      </div>
+      <div className="chooser-bottom"><span>SELECT A WORLD TO ENTER</span><span>IDEAS, MADE VISIBLE.</span></div>
+    </section>}
     <div className="scroll-progress" aria-hidden="true"><span /></div>
     <CustomCursor />
     <nav className="nav">
@@ -439,13 +454,14 @@ function App() {
           <a href={href} key={n} onClick={closeMenu}><small>{n}</small>{label}<span>↗</span></a>
         )}
       </div>
+      <button className="change-form" onClick={() => { setForm(null); window.scrollTo({ top: 0, behavior: "instant" }); }}>CHANGE FORM ↗</button>
       <a className="nav-contact" href="#contact">LET'S TALK <span>↗</span></a>
     </nav>
 
     <section className="hero">
       <div className="hero-frame">
         <div className="hero-topline"><span>INDEPENDENT CREATIVE STUDIO</span><span>EST. 2026 · UAE / EVERYWHERE</span></div>
-        <SculptureStage />
+        <SculptureStage theme={form || "formae"} />
         <div className="hero-copy">
           <p className="eyebrow">A LITTLE UNEXPECTED. A LOT OF INTENTION.</p>
           <div className="title-window"><h1>FORMAE<span>™</span></h1></div>
