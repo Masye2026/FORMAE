@@ -208,7 +208,7 @@ function SculptureStage({ theme }) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
+  }, [theme]);
 
   return <div className="three-stage" ref={mount} aria-label="Interactive 3D sculptures. Drag an object to move it, then release to let it float back.">
     {!ready && <div className="stage-loading">FORM IN PROGRESS</div>}
@@ -291,7 +291,7 @@ function CustomCursor() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [form, setForm] = useState(null);
-  const chooseForm = (next) => { setForm(next); document.documentElement.dataset.form = next; window.scrollTo({ top: 0, behavior: "instant" }); };
+  const chooseForm = (next) => { setForm(next); document.documentElement.dataset.form = next; window.scrollTo(0, 0); };
   const [portraitAvailable, setPortraitAvailable] = useState(true);
 
   useEffect(() => {
