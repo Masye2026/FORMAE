@@ -405,6 +405,14 @@ function App() {
         });
       }
 
+      // Preserve the original subtle scroll treatment on the hero's top labels.
+      gsap.utils.toArray(".hero-topline span").forEach((item) => {
+        gsap.fromTo(item, { letterSpacing: ".28em", opacity: .25 }, {
+          letterSpacing: ".12em", opacity: 1, ease: "none",
+          scrollTrigger: { trigger: item, start: "top 95%", end: "top 65%", scrub: .6 }
+        });
+      });
+
       gsap.to(".contact", {
         borderTopLeftRadius: "42px", borderTopRightRadius: "42px",
         scrollTrigger: { trigger: ".contact", start: "top bottom", end: "top top", scrub: 1 }
