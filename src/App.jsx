@@ -41,14 +41,14 @@ function SculptureStage({ theme }) {
     const key = new THREE.DirectionalLight(0xfff4df, 3.5);
     key.position.set(-4, 6, 8);
     scene.add(key);
-    const fill = new THREE.PointLight(0xd4c5a8, 42, 18);
+    const fill = new THREE.PointLight(theme === "nature" ? 0x9fbe88 : theme === "coffee" ? 0xd8a879 : theme === "minimal" ? 0xe8e4da : 0xd4c5a8, 42, 18);
     fill.position.set(4, -2, 5);
     scene.add(fill);
-    const rim = new THREE.PointLight(0x55c9ef, 38, 15);
+    const rim = new THREE.PointLight(theme === "nature" ? 0x567d58 : theme === "coffee" ? 0x8a5535 : theme === "minimal" ? 0xb6b3aa : 0x55c9ef, 38, 15);
     rim.position.set(-4, 1, -2);
     scene.add(rim);
 
-    const palettes = { formae:["#42c9f4","#ff55b7","#a58bff","#ffe36a","#ff8fd1"], nature:["#8eae78","#c1a66b","#426b50","#d7d9a0","#6e8d62"], coffee:["#b87945","#e0c49a","#75452f","#d6a66f","#563526"], minimal:["#d8d1c3","#a8a39a","#777b78","#eeebe4","#b8b3a8"] };
+    const palettes = { formae:["#4cccf3","#ff72c6","#a78bfa","#ffe46b","#ff9bd4"], nature:["#72966b","#c0c78a","#365c43","#a8b88a","#d2dfb2"], coffee:["#9c6746","#d9b98e","#5a3525","#b67b50","#e4caa6"], minimal:["#e4dfd3","#b9b5aa","#777a76","#f6f2e9","#c7c3b9"] };
     const palette = palettes[theme] || palettes.formae;
     const material = (color, metalness = .2, roughness = .25) =>
       new THREE.MeshPhysicalMaterial({ color, metalness, roughness, clearcoat: .9, clearcoatRoughness: .16 });
@@ -291,10 +291,97 @@ function CustomCursor() {
 }
 
 
+
+function FormUniverse({ onChoose }) {
+  const mount = useRef(null);
+  useEffect(() => {
+    const host = mount.current;
+    if (!host) return;
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true, powerPreference:"high-performance" }); }
+    catch { return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.setClearColor(0x000000,0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    host.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38,1,.1,100);
+    camera.position.set(0,0,12);
+    scene.add(new THREE.HemisphereLight(0xffffff,0x28252a,2.2));
+    const key = new THREE.DirectionalLight(0xffffff,3.2); key.position.set(-4,6,8); scene.add(key);
+    const palettes = {
+      formae:[0x4cccf3,0xff72c6,0xa78bfa,0xffe46b],
+      nature:[0x72966b,0xc0c78a,0x365c43,0xa8b88a],
+      coffee:[0x9c6746,0xd9b98e,0x5a3525,0xb67b50],
+      minimal:[0xe4dfd3,0xb9b5aa,0x777a76,0xf6f2e9]
+    };
+    const groups=[];
+    const add=(group,geometry,material,pos,scale=1)=>{const m=new THREE.Mesh(geometry,material);m.position.set(...pos);m.scale.setScalar(scale);group.add(m);return m;};
+    const mat=(color,metalness=.22,roughness=.2)=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,clearcoat:1,clearcoatRoughness:.12});
+    const configs=[
+      {id:"formae",name:"FORMAE",x:-4.35},
+      {id:"nature",name:"NATURE",x:-1.45},
+      {id:"coffee",name:"COFFEE",x:1.45},
+      {id:"minimal",name:"MINIMAL",x:4.35}
+    ];
+    configs.forEach((cfg,index)=>{
+      const group=new THREE.Group(); group.position.set(cfg.x,.2,0); scene.add(group);
+      const p=palettes[cfg.id];
+      if(cfg.id==="formae"){
+        const knot=add(group,new THREE.TorusKnotGeometry(.72,.22,160,24,2,3),mat(p[0],.62,.12),[0,0,0],1);
+        knot.rotation.set(.7,.3,.2);
+        add(group,new THREE.SphereGeometry(.3,40,32),mat(p[1],.4,.13),[.62,.48,.25],1);
+      } else if(cfg.id==="nature"){
+        const leafShape=new THREE.Shape(); leafShape.moveTo(0,0);leafShape.bezierCurveTo(-1.1,.35,-.95,1.25,0,1.55);leafShape.bezierCurveTo(.95,1.2,1.05,.35,0,0);
+        const leaf=new THREE.Mesh(new THREE.ExtrudeGeometry(leafShape,{depth:.12,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.07,bevelThickness:.06}),mat(p[0],.12,.32));
+        leaf.scale.set(.75,.8,.75);leaf.rotation.z=-.55;leaf.position.set(-.35,-.65,0);group.add(leaf);
+        const stem=add(group,new THREE.CylinderGeometry(.018,.03,1.8,12),mat(p[1],.1,.5),[.12,.05,.12],1);stem.rotation.z=-.5;
+      } else if(cfg.id==="coffee"){
+        add(group,new THREE.CylinderGeometry(.62,.78,1.15,64,1,false),mat(p[1],.08,.24),[0,-.1,0],1);
+        const handle=add(group,new THREE.TorusGeometry(.43,.105,24,64),mat(p[0],.25,.2),[.68,.02,-.02],1);handle.rotation.y=Math.PI/2;
+        add(group,new THREE.CylinderGeometry(.55,.55,.07,64),mat(p[2],.05,.3),[0,.49,0],1);
+        add(group,new THREE.TorusGeometry(.28,.045,20,48),mat(p[3],.1,.2),[0,.55,.02],1);
+      } else {
+        const cube=add(group,new THREE.BoxGeometry(1.4,1.4,1.4,1,1,1),mat(p[0],.28,.2),[0,0,0],1);
+        cube.rotation.set(.48,.62,.25);
+        const ring=add(group,new THREE.TorusGeometry(1.12,.035,12,96),mat(p[2],.55,.25),[0,0,-.1],1);
+        ring.rotation.set(1.1,.3,.2);
+      }
+      group.userData.form=cfg.id;group.userData.baseY=.2;group.userData.index=index;
+      groups.push(group);
+    });
+    const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+    let hovered=null,frame=0;
+    const move=e=>{const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(groups,true);const found=hits.length?groups.find(g=>{let o=hits[0].object;while(o&&o.parent!==g)o=o.parent;return o&&o.parent===g;}):null;hovered=found||null;renderer.domElement.style.cursor=hovered?"pointer":"default";};
+    const click=()=>{if(hovered)onChoose(hovered.userData.form);};
+    renderer.domElement.addEventListener("pointermove",move);
+    renderer.domElement.addEventListener("click",click);
+    const clock=new THREE.Clock();
+    const animate=()=>{frame=requestAnimationFrame(animate);const t=clock.getElapsedTime();groups.forEach((g,i)=>{g.position.y=g.userData.baseY+Math.sin(t*.8+i*1.4)*.16;g.rotation.y=Math.sin(t*.35+i)*.12;g.rotation.x=Math.sin(t*.55+i*.7)*.07;const target=g===hovered?1.13:1;g.scale.lerp(new THREE.Vector3(target,target,target),.08);});renderer.render(scene,camera);};
+    const resize=()=>{const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);camera.aspect=w/h;camera.position.z=w<700?14:12;camera.updateProjectionMatrix();renderer.setSize(w,h);};
+    const observer=new ResizeObserver(resize);observer.observe(host);resize();animate();
+    return ()=>{cancelAnimationFrame(frame);observer.disconnect();renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("click",click);scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});renderer.dispose();renderer.domElement.remove();};
+  },[onChoose]);
+  return <div className="form-universe" ref={mount} aria-label="Four animated 3D forms. Select one to enter." />;
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [form, setForm] = useState(null);
-  const chooseForm = (next) => { setForm(next); document.documentElement.dataset.form = next; window.scrollTo(0, 0); };
+  const [loadingIntro, setLoadingIntro] = useState(true);
+  const [loadingWord, setLoadingWord] = useState(0);
+  const [enteringForm, setEnteringForm] = useState(false);
+  const loadingWords = ["GIVING IDEAS SHAPE", "FINDING A POINT OF VIEW", "MAKING THE UNEXPECTED", "BUILDING CREATIVE WORLDS", "FORMING SOMETHING NEW"];
+  useEffect(() => {
+    const wordTimer = window.setInterval(() => setLoadingWord(v => (v + 1) % loadingWords.length), 430);
+    const introTimer = window.setTimeout(() => setLoadingIntro(false), 3000);
+    return () => { window.clearInterval(wordTimer); window.clearTimeout(introTimer); };
+  }, []);
+  const chooseForm = (next) => {
+    setEnteringForm(true);
+    window.setTimeout(() => { setForm(next); document.documentElement.dataset.form = next; window.scrollTo(0,0); }, 760);
+  };
   const [portraitAvailable, setPortraitAvailable] = useState(true);
 
   useEffect(() => {
@@ -434,16 +521,20 @@ function App() {
   const closeMenu = () => setMenuOpen(false);
 
   return <main id="top" data-form={form || "formae"}>
-    {!form && <section className="form-chooser" aria-label="Choose your form">
-      <div className="chooser-top"><span>FORMAE™ / CREATIVE WORLDS</span><span>01 — 04</span></div>
-      <div className="chooser-intro"><p>AN INDEPENDENT CREATIVE STUDIO</p><h1>Choose your <em>form.</em></h1><span>Four expressions. One creative studio.</span></div>
-      <div className="form-options">
-        <button className="form-option option-formae" onClick={() => chooseForm("formae")}><i className="form-object object-formae"></i><small>01 / THE ORIGINAL</small><strong>FORMAE</strong><span>Expressive · Glossy · Unexpected</span></button>
-        <button className="form-option option-nature" onClick={() => chooseForm("nature")}><i className="form-object object-nature"></i><small>02 / THE ORGANIC</small><strong>NATURE</strong><span>Organic · Alive · Grounded</span></button>
-        <button className="form-option option-coffee" onClick={() => chooseForm("coffee")}><i className="form-object object-coffee"></i><small>03 / THE WARM</small><strong>COFFEE</strong><span>Warm · Rich · Inviting</span></button>
-        <button className="form-option option-minimal" onClick={() => chooseForm("minimal")}><i className="form-object object-minimal"></i><small>04 / THE QUIET</small><strong>MINIMAL</strong><span>Quiet · Architectural · Refined</span></button>
-      </div>
-      <div className="chooser-bottom"><span>SELECT A WORLD TO ENTER</span><span>IDEAS, MADE VISIBLE.</span></div>
+    {!form && <section className={`form-chooser ${loadingIntro ? "is-loading" : "is-ready"} ${enteringForm ? "is-entering" : ""}`} aria-label="Choose your form">
+      {loadingIntro ? <div className="loading-world"><span className="loading-mark">F<span>™</span></span><div className="loading-copy"><p>FORMAE / INDEPENDENT CREATIVE STUDIO</p><h1>{loadingWords[loadingWord]}<i>...</i></h1></div><div className="loading-foot"><span>INITIALISING CREATIVE WORLDS</span><span>00:0{Math.min(3,Math.floor((loadingWord+1)*.6))}</span></div><div className="loading-orbit orbit-one"></div><div className="loading-orbit orbit-two"></div></div> :
+      <div className="choose-world">
+        <div className="chooser-top"><span>FORMAE™ / CREATIVE WORLDS</span><span>01 — 04</span></div>
+        <div className="chooser-intro"><p>AN INDEPENDENT CREATIVE STUDIO</p><h1>Choose your <em>form.</em></h1><span>Four expressions. One creative studio.</span></div>
+        <FormUniverse onChoose={chooseForm} />
+        <div className="form-labels">
+          <button onClick={() => chooseForm("formae")}><small>01 / THE ORIGINAL</small><strong>FORMAE</strong><span>Expressive · Glossy · Unexpected</span></button>
+          <button onClick={() => chooseForm("nature")}><small>02 / THE ORGANIC</small><strong>NATURE</strong><span>Organic · Alive · Grounded</span></button>
+          <button onClick={() => chooseForm("coffee")}><small>03 / THE WARM</small><strong>COFFEE</strong><span>Warm · Rich · Inviting</span></button>
+          <button onClick={() => chooseForm("minimal")}><small>04 / THE QUIET</small><strong>MINIMAL</strong><span>Quiet · Architectural · Refined</span></button>
+        </div>
+        <div className="chooser-bottom"><span>SELECT A FORM TO ENTER</span><span>IDEAS, MADE VISIBLE.</span></div>
+      </div>}
     </section>}
     <div className="scroll-progress" aria-hidden="true"><span /></div>
     <CustomCursor />
