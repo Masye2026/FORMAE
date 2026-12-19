@@ -427,8 +427,9 @@ function FormUniverse({ onChoose }) {
       ]);
       const handle = add(group, new THREE.TubeGeometry(handleCurve, 80, .105, 20, false), physical(colors[0], { roughness: .2, metalness: .12 }));
       const coffee = add(group, new THREE.CircleGeometry(.565, 96), physical(colors[2], { roughness: .18, metalness: .03 }), [0,.445,.015]);
-      coffee.rotation.x = 0;
+      coffee.rotation.x = -Math.PI / 2;
       const crema = add(group, new THREE.TorusGeometry(.36,.018,12,80), physical(colors[3], { roughness: .12 }), [0,.46,.02]);
+      crema.rotation.x = Math.PI / 2;
       const steamPoints = [
         new THREE.Vector3(-.12,.62,0), new THREE.Vector3(-.32,.9,.02),
         new THREE.Vector3(-.08,1.17,.03), new THREE.Vector3(.16,1.42,.04),
