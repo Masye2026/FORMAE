@@ -65,7 +65,7 @@ function SculptureStage({ theme }) {
       return mesh;
     };
 
-    const blobGeo = theme === "nature" ? new THREE.SphereGeometry(1, 48, 32) : theme === "coffee" ? new THREE.TorusGeometry(.72, .27, 36, 96) : theme === "minimal" ? new THREE.BoxGeometry(1.45, 1.45, 1.45, 8, 8, 8) : new THREE.IcosahedronGeometry(1, 5);
+    const blobGeo = theme === "nature" ? new THREE.SphereGeometry(1, 48, 32) : theme === "coffee" ? new THREE.TorusGeometry(.72, .27, 36, 96) : theme === "minimal" ? new THREE.DodecahedronGeometry(1.02, 5) : new THREE.IcosahedronGeometry(1, 6);
     const bp = blobGeo.attributes.position;
     for (let i = 0; i < bp.count; i++) {
       const v = new THREE.Vector3().fromBufferAttribute(bp, i);
@@ -90,7 +90,7 @@ function SculptureStage({ theme }) {
     const pebble = add(pebbleGeometry, material(palette[3], .35, .16), [1.45, 1.95, -.7], .48, "floating pebble");
     pebble.scale.set(.48, .68, .42);
 
-    const cubeGeo = new THREE.BoxGeometry(1.25, 1.25, 1.25, 8, 8, 8);
+    const cubeGeo = new THREE.DodecahedronGeometry(1, 5);
     const cp = cubeGeo.attributes.position;
     for (let i = 0; i < cp.count; i++) {
       const v = new THREE.Vector3().fromBufferAttribute(cp, i);
@@ -100,7 +100,7 @@ function SculptureStage({ theme }) {
       cp.setXYZ(i, v.x, v.y, v.z);
     }
     cubeGeo.computeVertexNormals();
-    const cube = add(cubeGeo, material(palette[4], .3, .17), [3.65, -1.55, .2], .56, "soft cube");
+    const cube = add(cubeGeo, material(palette[4], .38, .13), [3.65, -1.55, .2], .56, "rounded poly-sculpture");
     cube.rotation.set(.4, .5, .25);
 
     const raycaster = new THREE.Raycaster();
@@ -296,76 +296,247 @@ function FormUniverse({ onChoose }) {
   const mount = useRef(null);
   const chooseRef = useRef(onChoose);
   useEffect(() => { chooseRef.current = onChoose; }, [onChoose]);
+
   useEffect(() => {
     const host = mount.current;
     if (!host) return;
     let renderer;
-    try { renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true, powerPreference:"high-performance" }); }
-    catch { return; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-    renderer.setClearColor(0x000000,0);
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+    } catch { return; }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+    renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
     host.appendChild(renderer.domElement);
+
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38,1,.1,100);
-    camera.position.set(0,0,12);
-    scene.add(new THREE.HemisphereLight(0xffffff,0x28252a,2.2));
-    const key = new THREE.DirectionalLight(0xffffff,3.2); key.position.set(-4,6,8); scene.add(key);
+    const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
+    camera.position.set(0, 0, 13.2);
+    scene.add(new THREE.HemisphereLight(0xf8f4ed, 0x25232b, 2.1));
+    const key = new THREE.DirectionalLight(0xfff5e8, 4.2);
+    key.position.set(-4, 6, 8); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x9ac9ed, 2.1);
+    rim.position.set(5, 1, -5); scene.add(rim);
+    const soft = new THREE.PointLight(0xffb9df, 28, 18);
+    soft.position.set(0, -3, 5); scene.add(soft);
+
     const palettes = {
-      formae:[0x4cccf3,0xff72c6,0xa78bfa,0xffe46b],
-      nature:[0x72966b,0xc0c78a,0x365c43,0xa8b88a],
-      coffee:[0x9c6746,0xd9b98e,0x5a3525,0xb67b50],
-      minimal:[0xe4dfd3,0xb9b5aa,0x777a76,0xf6f2e9]
+      formae: [0x4cccf3, 0xff72c6, 0xa78bfa, 0xffe46b],
+      nature: [0x72966b, 0xc0c78a, 0x365c43, 0xa8b88a],
+      coffee: [0x9c6746, 0xd9b98e, 0x5a3525, 0xb67b50],
+      minimal: [0xe4dfd3, 0xb9b5aa, 0x777a76, 0xf6f2e9]
     };
-    const groups=[];
-    const add=(group,geometry,material,pos,scale=1)=>{const m=new THREE.Mesh(geometry,material);m.position.set(...pos);m.scale.setScalar(scale);group.add(m);return m;};
-    const mat=(color,metalness=.22,roughness=.2)=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,clearcoat:1,clearcoatRoughness:.12});
-    const configs=[
-      {id:"formae",name:"FORMAE",x:-4.35},
-      {id:"nature",name:"NATURE",x:-1.45},
-      {id:"coffee",name:"COFFEE",x:1.45},
-      {id:"minimal",name:"MINIMAL",x:4.35}
-    ];
-    configs.forEach((cfg,index)=>{
-      const group=new THREE.Group(); group.position.set(cfg.x,.2,0); scene.add(group);
-      const p=palettes[cfg.id];
-      if(cfg.id==="formae"){
-        const knot=add(group,new THREE.TorusKnotGeometry(.72,.22,160,24,2,3),mat(p[0],.62,.12),[0,0,0],1);
-        knot.rotation.set(.7,.3,.2);
-        add(group,new THREE.SphereGeometry(.3,40,32),mat(p[1],.4,.13),[.62,.48,.25],1);
-      } else if(cfg.id==="nature"){
-        const leafShape=new THREE.Shape(); leafShape.moveTo(0,0);leafShape.bezierCurveTo(-1.1,.35,-.95,1.25,0,1.55);leafShape.bezierCurveTo(.95,1.2,1.05,.35,0,0);
-        const leaf=new THREE.Mesh(new THREE.ExtrudeGeometry(leafShape,{depth:.12,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.07,bevelThickness:.06}),mat(p[0],.12,.32));
-        leaf.scale.set(.75,.8,.75);leaf.rotation.z=-.55;leaf.position.set(-.35,-.65,0);group.add(leaf);
-        const stem=add(group,new THREE.CylinderGeometry(.018,.03,1.8,12),mat(p[1],.1,.5),[.12,.05,.12],1);stem.rotation.z=-.5;
-      } else if(cfg.id==="coffee"){
-        add(group,new THREE.CylinderGeometry(.62,.78,1.15,64,1,false),mat(p[1],.08,.24),[0,-.1,0],1);
-        const handle=add(group,new THREE.TorusGeometry(.43,.105,24,64),mat(p[0],.25,.2),[.68,.02,-.02],1);handle.rotation.y=Math.PI/2;
-        add(group,new THREE.CylinderGeometry(.55,.55,.07,64),mat(p[2],.05,.3),[0,.49,0],1);
-        add(group,new THREE.TorusGeometry(.28,.045,20,48),mat(p[3],.1,.2),[0,.55,.02],1);
-      } else {
-        const cube=add(group,new THREE.BoxGeometry(1.4,1.4,1.4,1,1,1),mat(p[0],.28,.2),[0,0,0],1);
-        cube.rotation.set(.48,.62,.25);
-        const ring=add(group,new THREE.TorusGeometry(1.12,.035,12,96),mat(p[2],.55,.25),[0,0,-.1],1);
-        ring.rotation.set(1.1,.3,.2);
+    const groups = [];
+    const physical = (color, options = {}) => new THREE.MeshPhysicalMaterial({
+      color, metalness: options.metalness ?? .18, roughness: options.roughness ?? .19,
+      clearcoat: options.clearcoat ?? 1, clearcoatRoughness: options.clearcoatRoughness ?? .09,
+      transmission: options.transmission ?? 0, thickness: options.thickness ?? .45,
+      ior: 1.38, envMapIntensity: 1.15
+    });
+    const add = (group, geometry, material, position = [0,0,0]) => {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.position.set(...position);
+      group.add(mesh);
+      return mesh;
+    };
+    const tube = (group, points, radius, material, tubularSegments = 96) =>
+      add(group, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), tubularSegments, radius, 10, false), material);
+
+    // A smooth, asymmetrical sculpted surface — deliberately not a primitive block.
+    const makeSculpture = (group, colors) => {
+      const geometry = new THREE.IcosahedronGeometry(1.08, 7);
+      const pos = geometry.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const v = new THREE.Vector3().fromBufferAttribute(pos, i).normalize();
+        const wave = 1 + .105 * Math.sin(v.x * 3.2 + v.z * 2.1) * Math.cos(v.y * 3.8)
+          + .045 * Math.sin(v.z * 7 + v.x * 2.4) + .025 * Math.cos(v.y * 9);
+        v.multiplyScalar(wave);
+        pos.setXYZ(i, v.x * 1.05, v.y * .94, v.z * 1.02);
       }
-      group.userData.form=cfg.id;group.userData.baseY=.2;group.userData.index=index;
+      geometry.computeVertexNormals();
+      const sculpture = add(group, geometry, physical(colors[0], { metalness: .32, roughness: .105 }), [0,0,0]);
+      sculpture.rotation.set(.25, -.3, .2);
+      const orbit = add(group, new THREE.TorusGeometry(1.32, .026, 16, 160), physical(colors[2], { metalness: .72, roughness: .16 }), [0,0,0]);
+      orbit.rotation.set(1.08, .35, -.45);
+      const pearl = add(group, new THREE.SphereGeometry(.19, 48, 32), physical(colors[1], { metalness: .12, roughness: .08 }), [.83,.64,.32]);
+      return [sculpture, orbit, pearl];
+    };
+
+    // A bowed leaf surface with a raised central vein and fine branching veins.
+    const makeLeaf = (group, colors) => {
+      const vertices = [], indices = [], uvs = [];
+      const rows = 44, cols = 28;
+      for (let i = 0; i <= rows; i++) {
+        const t = i / rows;
+        const width = Math.sin(Math.PI * t) * .78;
+        for (let j = 0; j <= cols; j++) {
+          const u = j / cols * 2 - 1;
+          const x = u * width;
+          const y = t * 2.35 - 1.17;
+          const z = .19 * (1 - u*u) * Math.sin(Math.PI*t) + .08 * Math.sin(t * Math.PI * 2);
+          vertices.push(x, y, z);
+          uvs.push(j/cols, t);
+          if (i < rows && j < cols) {
+            const a = i*(cols+1)+j, b=a+cols+1;
+            indices.push(a,b,a+1,b,b+1,a+1);
+          }
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(vertices,3));
+      geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs,2));
+      geo.setIndex(indices); geo.computeVertexNormals();
+      const leaf = add(group, geo, physical(colors[0], { roughness: .3, metalness: .04, clearcoat: .72 }));
+      leaf.rotation.z = -.45; leaf.rotation.x = -.12;
+      const veinPoints = [];
+      for (let i=0;i<=18;i++) {
+        const t=i/18;
+        veinPoints.push(new THREE.Vector3(.02*Math.sin(t*5), t*2.3-1.15, .24*Math.sin(Math.PI*t)+.025));
+      }
+      tube(group, veinPoints, .024, physical(colors[1], { roughness: .38, metalness: .04 }));
+      for (let side of [-1,1]) {
+        for (let k=1;k<=5;k++) {
+          const t=.16+k*.115;
+          const endX=side*Math.sin(Math.PI*t)*.66;
+          const branch=[new THREE.Vector3(0,t*2.3-1.15,.22*Math.sin(Math.PI*t)+.04),
+            new THREE.Vector3(endX*.52,(t+.045)*2.3-1.15,.20),
+            new THREE.Vector3(endX,(t+.11)*2.3-1.15,.13)];
+          tube(group, branch, .009, physical(colors[2], { roughness: .48 }));
+        }
+      }
+      const stem=tube(group,[new THREE.Vector3(0,-1.12,.02),new THREE.Vector3(-.08,-1.48,.04),new THREE.Vector3(-.2,-1.76,.08)],.035,physical(colors[2],{roughness:.42}));
+      return [leaf,stem];
+    };
+
+    // A lathed ceramic vessel, separate curved handle, dark crema and a rising steam ribbon.
+    const makeCup = (group, colors) => {
+      const profile = [
+        new THREE.Vector2(.43,-.82), new THREE.Vector2(.53,-.78), new THREE.Vector2(.59,-.55),
+        new THREE.Vector2(.69,.25), new THREE.Vector2(.67,.43), new THREE.Vector2(.61,.49),
+        new THREE.Vector2(.55,.43), new THREE.Vector2(.56,.28), new THREE.Vector2(.49,-.48),
+        new THREE.Vector2(.42,-.66), new THREE.Vector2(0,-.68)
+      ];
+      const cup = add(group, new THREE.LatheGeometry(profile, 96), physical(colors[1], { roughness: .16, metalness: .06 }), [0,-.05,0]);
+      const handleCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(.58,.28,0), new THREE.Vector3(1.02,.42,0),
+        new THREE.Vector3(1.25,.12,0), new THREE.Vector3(1.13,-.38,0),
+        new THREE.Vector3(.61,-.35,0)
+      ]);
+      const handle = add(group, new THREE.TubeGeometry(handleCurve, 80, .105, 20, false), physical(colors[0], { roughness: .2, metalness: .12 }));
+      const coffee = add(group, new THREE.CircleGeometry(.565, 96), physical(colors[2], { roughness: .18, metalness: .03 }), [0,.445,.015]);
+      coffee.rotation.x = 0;
+      const crema = add(group, new THREE.TorusGeometry(.36,.018,12,80), physical(colors[3], { roughness: .12 }), [0,.46,.02]);
+      const steamPoints = [
+        new THREE.Vector3(-.12,.62,0), new THREE.Vector3(-.32,.9,.02),
+        new THREE.Vector3(-.08,1.17,.03), new THREE.Vector3(.16,1.42,.04),
+        new THREE.Vector3(.03,1.68,.05)
+      ];
+      const steam = tube(group, steamPoints, .025, new THREE.MeshPhysicalMaterial({color:0xf4e8d9,transparent:true,opacity:.7,roughness:.22,metalness:.04}), 72);
+      return [cup,handle,coffee,crema,steam];
+    };
+
+    // Quiet architectural sculpture: a softened elliptical ring and a polished pebble.
+    const makeMinimal = (group, colors) => {
+      const ring = add(group, new THREE.TorusGeometry(.88,.16,36,160), physical(colors[1], { metalness: .62, roughness: .2 }), [0,0,0]);
+      ring.scale.set(1.02,1.28,.72); ring.rotation.set(.9,.28,-.3);
+      const pebbleGeo = new THREE.IcosahedronGeometry(.57,6);
+      const pp=pebbleGeo.attributes.position;
+      for(let i=0;i<pp.count;i++){
+        const v=new THREE.Vector3().fromBufferAttribute(pp,i);
+        v.multiplyScalar(1+.055*Math.sin(v.x*5+v.z*3)*Math.cos(v.y*4));
+        pp.setXYZ(i,v.x*1.15,v.y*.78,v.z);
+      }
+      pebbleGeo.computeVertexNormals();
+      const pebble=add(group,pebbleGeo,physical(colors[0],{metalness:.24,roughness:.14}),[.45,-.5,.28]);
+      const fine=add(group,new THREE.TorusGeometry(1.18,.018,12,160),physical(colors[2],{metalness:.7,roughness:.25}),[0,0,-.15]);
+      fine.rotation.set(.5,.2,.8);
+      return [ring,pebble,fine];
+    };
+
+    const configs = [
+      { id:"formae", x:-4.35, build:makeSculpture },
+      { id:"nature", x:-1.45, build:makeLeaf },
+      { id:"coffee", x:1.45, build:makeCup },
+      { id:"minimal", x:4.35, build:makeMinimal }
+    ];
+    configs.forEach((cfg,index) => {
+      const group = new THREE.Group();
+      group.position.set(cfg.x,.08,0);
+      group.userData.form=cfg.id;
+      group.userData.baseY=.08;
+      group.userData.index=index;
+      scene.add(group);
+      cfg.build(group,palettes[cfg.id]);
       groups.push(group);
     });
-    const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-    let hovered=null,frame=0;
-    const move=e=>{const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(groups,true);const found=hits.length?groups.find(g=>{let o=hits[0].object;while(o&&o.parent!==g)o=o.parent;return o&&o.parent===g;}):null;hovered=found||null;renderer.domElement.style.cursor=hovered?"pointer":"default";};
-    const click=()=>{if(hovered)chooseRef.current(hovered.userData.form);};
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let hovered = null, frame = 0;
+    const updatePointer = (event) => {
+      const rect=renderer.domElement.getBoundingClientRect();
+      pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+      pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+      raycaster.setFromCamera(pointer,camera);
+      const hit=raycaster.intersectObjects(groups,true)[0];
+      hovered=hit ? groups.find(group=>{let node=hit.object;while(node&&node.parent!==group)node=node.parent;return node?.parent===group;}) || null : null;
+      renderer.domElement.style.cursor=hovered?"pointer":"default";
+    };
+    const move = updatePointer;
+    const click = (event) => {
+      updatePointer(event);
+      if (hovered) chooseRef.current(hovered.userData.form);
+    };
     renderer.domElement.addEventListener("pointermove",move);
     renderer.domElement.addEventListener("click",click);
+
     const clock=new THREE.Clock();
-    const animate=()=>{frame=requestAnimationFrame(animate);const t=clock.getElapsedTime();groups.forEach((g,i)=>{g.position.y=g.userData.baseY+Math.sin(t*.8+i*1.4)*.16;g.rotation.y=Math.sin(t*.35+i)*.12;g.rotation.x=Math.sin(t*.55+i*.7)*.07;const target=g===hovered?1.13:1;g.scale.lerp(new THREE.Vector3(target,target,target),.08);});renderer.render(scene,camera);};
-    const resize=()=>{const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);camera.aspect=w/h;camera.position.z=w<700?14:12;camera.updateProjectionMatrix();renderer.setSize(w,h);};
-    const observer=new ResizeObserver(resize);observer.observe(host);resize();animate();
-    return ()=>{cancelAnimationFrame(frame);observer.disconnect();renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("click",click);scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});renderer.dispose();renderer.domElement.remove();};
+    const animate=()=>{
+      frame=requestAnimationFrame(animate);
+      const t=clock.getElapsedTime();
+      groups.forEach((group,i)=>{
+        group.position.y=group.userData.baseY+Math.sin(t*.72+i*1.35)*.14;
+        group.rotation.y=Math.sin(t*.28+i*.8)*.13;
+        group.rotation.x=Math.sin(t*.42+i*.65)*.065;
+        const scale=group===hovered?1.12:1;
+        group.scale.lerp(new THREE.Vector3(scale,scale,scale),.075);
+        group.children.forEach((child,j)=>{
+          if(child.isMesh && child.material?.roughness !== undefined && group===hovered) {
+            child.material.envMapIntensity=1.35;
+          }
+        });
+      });
+      renderer.render(scene,camera);
+    };
+    const resize=()=>{
+      const width=Math.max(host.clientWidth,1),height=Math.max(host.clientHeight,1);
+      camera.aspect=width/height;
+      camera.position.z=width<700?15.2:13.2;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width,height);
+    };
+    const observer=new ResizeObserver(resize);
+    observer.observe(host); resize(); animate();
+
+    return ()=>{
+      cancelAnimationFrame(frame); observer.disconnect();
+      renderer.domElement.removeEventListener("pointermove",move);
+      renderer.domElement.removeEventListener("click",click);
+      scene.traverse(object=>{
+        if(object.geometry)object.geometry.dispose();
+        if(object.material){
+          if(Array.isArray(object.material))object.material.forEach(material=>material.dispose());
+          else object.material.dispose();
+        }
+      });
+      renderer.dispose(); renderer.domElement.remove();
+    };
   },[]);
-  return <div className="form-universe" ref={mount} aria-label="Four animated 3D forms. Select one to enter." />;
+
+  return <div className="form-universe" ref={mount} aria-label="Four detailed animated 3D sculptures. Select one to enter." />;
 }
 
 function App() {
