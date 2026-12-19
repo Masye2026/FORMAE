@@ -65,7 +65,7 @@ function SculptureStage({ theme }) {
       return mesh;
     };
 
-    const blobGeo = new THREE.IcosahedronGeometry(1, 5);
+    const blobGeo = theme === "nature" ? new THREE.SphereGeometry(1, 48, 32) : theme === "coffee" ? new THREE.TorusGeometry(.72, .27, 36, 96) : theme === "minimal" ? new THREE.BoxGeometry(1.45, 1.45, 1.45, 8, 8, 8) : new THREE.IcosahedronGeometry(1, 5);
     const bp = blobGeo.attributes.position;
     for (let i = 0; i < bp.count; i++) {
       const v = new THREE.Vector3().fromBufferAttribute(bp, i);
@@ -78,13 +78,16 @@ function SculptureStage({ theme }) {
     const blob = add(blobGeo, material(palette[0], .42, .13), [-3.05, .65, .1], 1.08, "stone form");
     blob.rotation.set(.3, .2, -.2);
 
-    const knot = add(new THREE.TorusKnotGeometry(.78, .22, 180, 28, 2, 3), material(palette[1], .58, .12), [3.0, .55, -.2], .94, "twisted ribbon");
+    const knotGeometry = theme === "nature" ? new THREE.SphereGeometry(.9, 48, 32) : theme === "coffee" ? new THREE.CylinderGeometry(.62, .78, 1.45, 64) : theme === "minimal" ? new THREE.TorusGeometry(.82, .12, 24, 96) : new THREE.TorusKnotGeometry(.78, .22, 180, 28, 2, 3);
+    const knot = add(knotGeometry, material(palette[1], .58, .12), [3.0, .55, -.2], .94, "twisted ribbon");
     knot.rotation.set(.65, .1, .15);
 
-    const ring = add(new THREE.TorusGeometry(.86, .2, 40, 120), material(palette[2], .78, .1), [-1.45, -1.85, .3], .82, "metal loop");
+    const ringGeometry = theme === "nature" ? new THREE.TorusGeometry(.86, .12, 32, 100) : theme === "coffee" ? new THREE.TorusGeometry(.72, .16, 32, 100) : new THREE.TorusGeometry(.86, .2, 40, 120);
+    const ring = add(ringGeometry, material(palette[2], .78, .1), [-1.45, -1.85, .3], .82, "metal loop");
     ring.rotation.set(1.1, .35, -.35);
 
-    const pebble = add(new THREE.SphereGeometry(.72, 64, 48), material(palette[3], .35, .16), [1.45, 1.95, -.7], .48, "floating pebble");
+    const pebbleGeometry = theme === "nature" ? new THREE.ConeGeometry(.7, 1.35, 48, 5) : theme === "coffee" ? new THREE.SphereGeometry(.62, 48, 32) : theme === "minimal" ? new THREE.OctahedronGeometry(.72, 1) : new THREE.SphereGeometry(.72, 64, 48);
+    const pebble = add(pebbleGeometry, material(palette[3], .35, .16), [1.45, 1.95, -.7], .48, "floating pebble");
     pebble.scale.set(.48, .68, .42);
 
     const cubeGeo = new THREE.BoxGeometry(1.25, 1.25, 1.25, 8, 8, 8);
