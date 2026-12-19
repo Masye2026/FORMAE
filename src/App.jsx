@@ -294,6 +294,8 @@ function CustomCursor() {
 
 function FormUniverse({ onChoose }) {
   const mount = useRef(null);
+  const chooseRef = useRef(onChoose);
+  useEffect(() => { chooseRef.current = onChoose; }, [onChoose]);
   useEffect(() => {
     const host = mount.current;
     if (!host) return;
@@ -354,7 +356,7 @@ function FormUniverse({ onChoose }) {
     const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
     let hovered=null,frame=0;
     const move=e=>{const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(groups,true);const found=hits.length?groups.find(g=>{let o=hits[0].object;while(o&&o.parent!==g)o=o.parent;return o&&o.parent===g;}):null;hovered=found||null;renderer.domElement.style.cursor=hovered?"pointer":"default";};
-    const click=()=>{if(hovered)onChoose(hovered.userData.form);};
+    const click=()=>{if(hovered)chooseRef.current(hovered.userData.form);};
     renderer.domElement.addEventListener("pointermove",move);
     renderer.domElement.addEventListener("click",click);
     const clock=new THREE.Clock();
@@ -362,7 +364,7 @@ function FormUniverse({ onChoose }) {
     const resize=()=>{const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);camera.aspect=w/h;camera.position.z=w<700?14:12;camera.updateProjectionMatrix();renderer.setSize(w,h);};
     const observer=new ResizeObserver(resize);observer.observe(host);resize();animate();
     return ()=>{cancelAnimationFrame(frame);observer.disconnect();renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("click",click);scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});renderer.dispose();renderer.domElement.remove();};
-  },[onChoose]);
+  },[]);
   return <div className="form-universe" ref={mount} aria-label="Four animated 3D forms. Select one to enter." />;
 }
 
