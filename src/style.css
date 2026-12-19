@@ -909,3 +909,32 @@ main[data-form="minimal"] .morph-art{background:linear-gradient(135deg,#dedbd2,#
 main[data-form="nature"] .index-art{background:linear-gradient(135deg,#d9e5cf,#52785a)}
 main[data-form="coffee"] .index-art{background:linear-gradient(135deg,#ead8c0,#825538)}
 main[data-form="minimal"] .index-art{background:linear-gradient(135deg,#f1efe8,#b8b4aa)}
+
+
+/* FORMAE — restrained Liquid Glass material for interactive surfaces. */
+:where(a,button,[role="button"],.change-form) { -webkit-tap-highlight-color:transparent; }
+:where(a,button,[role="button"],.change-form) {
+  position:relative; isolation:isolate; border-radius:999px;
+  border:1px solid color-mix(in srgb,currentColor 22%,transparent);
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.045));
+  -webkit-backdrop-filter:blur(16px) saturate(1.55);
+  backdrop-filter:blur(16px) saturate(1.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 5px 18px rgba(0,0,0,.055);
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.8,.2,1);
+}
+:where(a,button,[role="button"],.change-form)::after {
+  content:""; position:absolute; inset:1px; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.2),transparent 42%,rgba(255,255,255,.055));
+  opacity:.72; z-index:-1;
+}
+:where(a,button,[role="button"],.change-form):hover {
+  border-color:color-mix(in srgb,currentColor 42%,transparent);
+  background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.085));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px rgba(0,0,0,.1);
+}
+:where(a,button,[role="button"],.change-form):active { transform:scale(.975); }
+:where(a,button,[role="button"],.change-form):focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.nav-links a,.wordmark,.hero-bottom>a,.text-link,.contact-link,.nav-contact,.menu-toggle,.change-form { border-radius:999px; }
+.nav-links a,.wordmark { padding:9px 13px; }
+.form-labels button { border:0!important; background:transparent!important; box-shadow:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+@media(prefers-reduced-motion:reduce) { :where(a,button,[role="button"],.change-form) { transition:none; } }
