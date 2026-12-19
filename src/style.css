@@ -938,3 +938,106 @@ main[data-form="minimal"] .index-art{background:linear-gradient(135deg,#f1efe8,#
 .nav-links a,.wordmark { padding:9px 13px; }
 .form-labels button { border:0!important; background:transparent!important; box-shadow:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
 @media(prefers-reduced-motion:reduce) { :where(a,button,[role="button"],.change-form) { transition:none; } }
+
+
+/* Theme completeness pass: remove legacy FORMAE pink from every non-FORMAE world. */
+main[data-form="nature"] { --world-accent:#72966b; --world-accent-soft:#c0c78a; --world-accent-contrast:#f1f0e4; }
+main[data-form="coffee"] { --world-accent:#9c6746; --world-accent-soft:#d9b98e; --world-accent-contrast:#fff1df; }
+main[data-form="minimal"] { --world-accent:#777a76; --world-accent-soft:#b9b5aa; --world-accent-contrast:#f6f4ee; }
+
+main[data-form="nature"] .kinetic-statement,
+main[data-form="coffee"] .kinetic-statement,
+main[data-form="minimal"] .kinetic-statement {
+  background:var(--world-accent); color:var(--world-accent-contrast);
+}
+main[data-form="nature"] .manifesto h2 em,
+main[data-form="nature"] .services h2 em,
+main[data-form="nature"] .contact h2 em,
+main[data-form="nature"] .founder h2 em,
+main[data-form="nature"] .spiral-head .section-label,
+main[data-form="nature"] .spiral-copy h2 em,
+main[data-form="nature"] .sovn-luna,
+main[data-form="coffee"] .manifesto h2 em,
+main[data-form="coffee"] .services h2 em,
+main[data-form="coffee"] .contact h2 em,
+main[data-form="coffee"] .founder h2 em,
+main[data-form="coffee"] .spiral-head .section-label,
+main[data-form="coffee"] .spiral-copy h2 em,
+main[data-form="coffee"] .sovn-luna,
+main[data-form="minimal"] .manifesto h2 em,
+main[data-form="minimal"] .services h2 em,
+main[data-form="minimal"] .contact h2 em,
+main[data-form="minimal"] .founder h2 em,
+main[data-form="minimal"] .spiral-head .section-label,
+main[data-form="minimal"] .spiral-copy h2 em,
+main[data-form="minimal"] .sovn-luna {
+  color:var(--world-accent);
+  text-shadow:none;
+}
+main[data-form="nature"] .service-row:before,
+main[data-form="coffee"] .service-row:before,
+main[data-form="minimal"] .service-row:before { background:var(--world-accent); }
+main[data-form="nature"] .founder:before,
+main[data-form="coffee"] .founder:before,
+main[data-form="minimal"] .founder:before {
+  border-color:color-mix(in srgb,var(--world-accent) 38%,transparent);
+  box-shadow:0 0 0 28px color-mix(in srgb,var(--world-accent-soft) 18%,transparent),
+             0 0 0 56px color-mix(in srgb,var(--world-accent) 12%,transparent);
+}
+main[data-form="nature"] .founder-portrait,
+main[data-form="coffee"] .founder-portrait,
+main[data-form="minimal"] .founder-portrait {
+  background:linear-gradient(145deg,var(--world-accent-soft),var(--paper) 58%,var(--world-accent));
+  box-shadow:18px 18px 0 color-mix(in srgb,var(--world-accent) 48%,transparent);
+}
+main[data-form="nature"] .contact-link,
+main[data-form="coffee"] .contact-link,
+main[data-form="minimal"] .contact-link {
+  color:inherit; border-color:color-mix(in srgb,currentColor 48%,transparent);
+}
+main[data-form="nature"] .contact-orbit,
+main[data-form="coffee"] .contact-orbit,
+main[data-form="minimal"] .contact-orbit {
+  border-color:color-mix(in srgb,var(--world-accent-contrast) 45%,transparent);
+  box-shadow:0 0 0 20px color-mix(in srgb,var(--world-accent) 12%,transparent),
+             0 0 0 40px color-mix(in srgb,var(--world-accent-soft) 12%,transparent);
+}
+main[data-form="nature"] .spiral-artwork,
+main[data-form="coffee"] .spiral-artwork,
+main[data-form="minimal"] .spiral-artwork {
+  filter:drop-shadow(0 0 24px color-mix(in srgb,var(--world-accent) 32%,transparent))
+         drop-shadow(0 0 60px color-mix(in srgb,var(--world-accent-soft) 20%,transparent));
+}
+main[data-form="nature"] .spiral-centre,
+main[data-form="coffee"] .spiral-centre,
+main[data-form="minimal"] .spiral-centre { filter:drop-shadow(0 0 22px color-mix(in srgb,var(--world-accent) 65%,transparent)); }
+main[data-form="nature"] .spiral-exit,
+main[data-form="coffee"] .spiral-exit,
+main[data-form="minimal"] .spiral-exit {
+  background:radial-gradient(ellipse at 18% 28%,var(--world-accent) 0%,transparent 48%),
+             radial-gradient(ellipse at 78% 70%,var(--world-accent-soft) 0%,transparent 48%),
+             linear-gradient(115deg,var(--paper) 0%,var(--cream) 48%,var(--world-accent-contrast) 100%);
+}
+main[data-form="nature"] .sable-art,
+main[data-form="coffee"] .sable-art,
+main[data-form="minimal"] .sable-art {
+  background:linear-gradient(135deg,var(--world-accent-soft),var(--paper) 55%,var(--world-accent));
+}
+main[data-form="nature"] .form-art,
+main[data-form="coffee"] .form-art,
+main[data-form="minimal"] .form-art {
+  background:linear-gradient(130deg,var(--paper),var(--world-accent-soft) 70%,var(--world-accent));
+}
+main[data-form="nature"] .form-letter,
+main[data-form="coffee"] .form-letter,
+main[data-form="minimal"] .form-letter {
+  background:linear-gradient(135deg,var(--world-accent),var(--cream) 48%,var(--world-accent-soft));
+  background-clip:text; -webkit-background-clip:text;
+}
+@media(max-width:700px) {
+  main[data-form="nature"] .founder-portrait,
+  main[data-form="coffee"] .founder-portrait,
+  main[data-form="minimal"] .founder-portrait {
+    box-shadow:10px 10px 0 color-mix(in srgb,var(--world-accent) 48%,transparent);
+  }
+}
