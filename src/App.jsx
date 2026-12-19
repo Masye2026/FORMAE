@@ -365,50 +365,28 @@ function FormUniverse({ onChoose }) {
       return [sculpture, orbit, pearl];
     };
 
-    // A bowed leaf surface with a raised central vein and fine branching veins.
+    // A slender botanical twig: mostly stem, with only a few small buds.
     const makeLeaf = (group, colors) => {
-      const vertices = [], indices = [], uvs = [];
-      const rows = 44, cols = 28;
-      for (let i = 0; i <= rows; i++) {
-        const t = i / rows;
-        const width = Math.sin(Math.PI * t) * .78;
-        for (let j = 0; j <= cols; j++) {
-          const u = j / cols * 2 - 1;
-          const x = u * width;
-          const y = t * 2.35 - 1.17;
-          const z = .19 * (1 - u*u) * Math.sin(Math.PI*t) + .08 * Math.sin(t * Math.PI * 2);
-          vertices.push(x, y, z);
-          uvs.push(j/cols, t);
-          if (i < rows && j < cols) {
-            const a = i*(cols+1)+j, b=a+cols+1;
-            indices.push(a,b,a+1,b,b+1,a+1);
-          }
-        }
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.Float32BufferAttribute(vertices,3));
-      geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs,2));
-      geo.setIndex(indices); geo.computeVertexNormals();
-      const leaf = add(group, geo, physical(colors[0], { roughness: .3, metalness: .04, clearcoat: .72 }));
-      leaf.rotation.z = -.45; leaf.rotation.x = -.12;
-      const veinPoints = [];
-      for (let i=0;i<=18;i++) {
-        const t=i/18;
-        veinPoints.push(new THREE.Vector3(.02*Math.sin(t*5), t*2.3-1.15, .24*Math.sin(Math.PI*t)+.025));
-      }
-      tube(group, veinPoints, .024, physical(colors[1], { roughness: .38, metalness: .04 }));
-      for (let side of [-1,1]) {
-        for (let k=1;k<=5;k++) {
-          const t=.16+k*.115;
-          const endX=side*Math.sin(Math.PI*t)*.66;
-          const branch=[new THREE.Vector3(0,t*2.3-1.15,.22*Math.sin(Math.PI*t)+.04),
-            new THREE.Vector3(endX*.52,(t+.045)*2.3-1.15,.20),
-            new THREE.Vector3(endX,(t+.11)*2.3-1.15,.13)];
-          tube(group, branch, .009, physical(colors[2], { roughness: .48 }));
-        }
-      }
-      const stem=tube(group,[new THREE.Vector3(0,-1.12,.02),new THREE.Vector3(-.08,-1.48,.04),new THREE.Vector3(-.2,-1.76,.08)],.035,physical(colors[2],{roughness:.42}));
-      return [leaf,stem];
+      const stemPoints = [
+        new THREE.Vector3(-.12,-1.48,0), new THREE.Vector3(-.04,-.92,.02),
+        new THREE.Vector3(.02,-.34,.04), new THREE.Vector3(-.015,.28,.02),
+        new THREE.Vector3(.10,.88,0), new THREE.Vector3(.20,1.48,-.02)
+      ];
+      const stem = tube(group, stemPoints, .035, physical(colors[2], { roughness:.42, metalness:.06 }), 80);
+      const branches = [
+        [new THREE.Vector3(0,-.62,.03),new THREE.Vector3(-.34,-.34,.12),new THREE.Vector3(-.56,-.05,.15)],
+        [new THREE.Vector3(.01,.02,.03),new THREE.Vector3(.34,.28,.12),new THREE.Vector3(.55,.58,.14)],
+        [new THREE.Vector3(.08,.72,.02),new THREE.Vector3(-.20,.94,.1),new THREE.Vector3(-.36,1.18,.12)]
+      ];
+      branches.forEach((points,index) => {
+        tube(group, points, .018, physical(colors[2], { roughness:.44 }), 36);
+        const tip = points[points.length-1];
+        const bud = add(group,new THREE.SphereGeometry(.095,24,18),physical(index===1?colors[1]:colors[0],{roughness:.3,metalness:.03}),[tip.x,tip.y,tip.z]);
+        bud.scale.set(.7,1.45,.7);
+      });
+      const terminalBud = add(group,new THREE.SphereGeometry(.11,28,20),physical(colors[1],{roughness:.28,metalness:.04}),[.20,1.49,-.02]);
+      terminalBud.scale.set(.72,1.5,.72);
+      return [stem,terminalBud];
     };
 
     // A lathed ceramic vessel, separate curved handle, dark crema and a rising steam ribbon.
@@ -722,7 +700,7 @@ function App() {
           <a href={href} key={n} onClick={closeMenu}><small>{n}</small>{label}<span>↗</span></a>
         )}
       </div>
-      <button className="change-form" onClick={() => { setForm(null); window.scrollTo({ top: 0, behavior: "instant" }); }}>CHANGE FORM ↗</button>
+      <button className="change-form" type="button" onClick={() => { setEnteringForm(false); setMenuOpen(false); document.documentElement.dataset.form = "formae"; setForm(null); window.scrollTo({ top: 0, behavior: "instant" }); }}>CHANGE FORM ↗</button>
       <a className="nav-contact" href="#contact">LET'S TALK <span>↗</span></a>
     </nav>
 
