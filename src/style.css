@@ -1123,3 +1123,59 @@ main[data-form="coffee"] .service-row:hover,
 main[data-form="minimal"] .service-row:hover {
   background:color-mix(in srgb,var(--world-accent) 10%,transparent);
 }
+
+
+/* EDITORIAL SCALE PASS — retain the visual identity, reduce the overall footprint. */
+@media (min-width:701px) {
+  .nav { height:64px; padding-inline:4.5vw; }
+  .nav-links { gap:24px; }
+  .nav-contact { padding:9px 13px; }
+  .hero { padding:16px 2.4vw 3.2vw; min-height:unset; }
+  .hero-frame { height:min(620px,calc(100svh - 100px)); min-height:480px; }
+  .hero-copy { top:34%; }
+  .hero-copy h1 { font-size:clamp(82px,13.2vw,174px); margin:14px 0 17px; }
+  .hero-subtitle { font-size:clamp(14px,1.15vw,17px); }
+  .manifesto,.work,.services,.about,.founder { padding-top:clamp(76px,7.2vw,104px); padding-bottom:clamp(76px,7.2vw,104px); }
+  .manifesto { min-height:520px; gap:5vw; }
+  .manifesto h2,.services h2,.contact h2,.founder h2 { font-size:clamp(48px,6.1vw,86px); }
+  .work h2 { font-size:clamp(48px,6vw,82px); }
+  .section-heading { margin-bottom:42px; }
+  .project-art { height:min(52vw,540px); min-height:340px; }
+  .project-caption { padding:18px 0; }
+  .project-caption h3 { font-size:clamp(28px,3.2vw,44px); }
+  .services-intro { margin:22px 0 38px; }
+  .founder { padding-top:88px; padding-bottom:68px; }
+  .founder-content { gap:6vw; margin:52px 0 64px; }
+  .founder-portrait { height:410px; }
+  .founder-copy h2 { font-size:clamp(58px,7vw,94px); }
+  .contact { min-height:500px; padding:78px 8vw 22px; }
+  .contact h2 { margin:48px 0 16px; }
+  .contact-orbit { width:170px; height:170px; }
+  .contact-orbit span { font-size:78px; }
+  .contact footer { margin-top:80px; padding-top:20px; }
+  .kinetic-statement { min-height:64svh; padding:76px 7vw 68px; }
+  .about-heading h2 { font-size:clamp(48px,6.2vw,86px); }
+  .about-values { margin-top:58px; }
+  .spiral-passage { min-height:112vh; padding:26px 6vw 22px; }
+  .spiral-viewport { height:62vh; min-height:390px; }
+  .spiral-artwork { width:min(82vw,900px); }
+  .manifesto-orbit { width:210px; height:210px; font-size:112px; }
+}
+@media (max-width:700px) {
+  .nav { height:60px; }
+  .hero { padding:10px 3vw 22px; }
+  .hero-frame { height: min(540px,72svh); min-height:410px; }
+  .hero-copy { top:38%; }
+  .hero-copy h1 { font-size:clamp(66px,17vw,112px); margin:14px 0; }
+  .manifesto,.work,.services,.about,.founder { padding-top:66px; padding-bottom:66px; }
+  .manifesto h2,.work h2,.services h2,.about-heading h2 { font-size:clamp(43px,11vw,66px); }
+  .project-art { height:86vw; min-height:290px; }
+  .founder-portrait { height:350px; }
+  .founder-copy h2 { font-size:clamp(56px,14vw,82px); }
+  .contact { min-height:490px; padding:66px 7vw 18px; }
+  .contact h2 { font-size:clamp(48px,13vw,78px); margin:46px 0 16px; }
+  .contact footer { margin-top:76px; }
+  .kinetic-statement { min-height:64svh; padding:64px 7vw; }
+  .spiral-passage { min-height:112vh; padding:22px 5vw; }
+  .spiral-viewport { height:58vh; min-height:340px; }
+}
